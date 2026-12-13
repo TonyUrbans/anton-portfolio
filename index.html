@@ -1467,6 +1467,40 @@
           <div class="proof-text">Собрал автономные пайплайны мониторинга, фильтрации и маршрутизации данных (LLM API + MCP) и AI-бота поддержки в Telegram.</div>
         </div>
       </div>
+
+      <div style="margin-top:26px;">
+        <div class="sec-eyebrow" style="margin-bottom:10px;">Подтвержденные артефакты (CRYPTOR) · кликните для увеличения</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_before_after.jpg', 'CRYPTOR: до и после изменений — объем торгов +147%, комиссии +96%, Fee Profit +95%')">
+            <img src="assets/cryptor_before_after.jpg" alt="CRYPTOR до и после" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+            <div style="font-size:0.82rem;font-weight:700;">До/после: объем +147%, комиссии +96%</div>
+          </div>
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_cohort.jpg', 'CRYPTOR: динамика комиссий по реферальной когорте Bybit (Апр 2024 - Мар 2025)')">
+            <img src="assets/cryptor_cohort.jpg" alt="CRYPTOR когорта" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+            <div style="font-size:0.82rem;font-weight:700;">Когортный рост комиссий Bybit</div>
+          </div>
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_yt_studio.jpg', 'YouTube Studio CRYPTOR BLOG: 6,4 млн просмотров, 151 398 подписчиков, +86,4 тыс. за период')">
+            <img src="assets/cryptor_yt_studio.jpg" alt="YouTube Studio" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+            <div style="font-size:0.82rem;font-weight:700;">YouTube: 6,4 млн просмотров, 151K</div>
+          </div>
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_premium.jpg', 'Упаковка продукта Bybit Premium (тариф с депозитом от 10 000$)')">
+            <img src="assets/cryptor_premium.jpg" alt="Bybit Premium" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+            <div style="font-size:0.82rem;font-weight:700;">Упаковка продукта Bybit Premium</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="artModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(5,8,15,0.9);z-index:999;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out;">
+        <img id="artModalImg" src="" alt="" style="max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.6);" />
+        <div id="artModalCap" style="color:#e2e8f0;margin-top:12px;font-size:0.92rem;text-align:center;"></div>
+      </div>
+      <script>
+        function openArtifact(src, cap) {
+          document.getElementById('artModalImg').src = src;
+          document.getElementById('artModalCap').innerText = cap;
+          document.getElementById('artModal').style.display = 'flex';
+        }
+      </script>
     </section>
 
     <!-- SECTION 3: VISUAL CAREER TRACK -->
