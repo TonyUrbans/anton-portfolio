@@ -1534,10 +1534,10 @@
             <img src="assets/cryptor_premium.jpg" alt="Bybit Premium" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
             <div style="font-size:0.82rem;font-weight:700;">Упаковка продукта Bybit Premium</div>
           </div>
-          <a class="glass-card" href="https://www.figma.com/proto/FAFwQ6zXvXzHcE6fB3vR4O/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80?page-id=1796%3A47&node-id=1796-3471&viewport=910%2C1334%2C0.07&t=k6rkt7EVJ4edqWWb-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1796%3A3471" target="_blank" rel="noopener" style="padding:12px;text-decoration:none;color:inherit;display:block;">
-            <img src="assets/cryptor_club_hero.jpg" alt="Сайт клуба CRYPTOR в Figma" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
-            <div style="font-size:0.82rem;font-weight:700;">Сайт клуба CRYPTOR (Figma) &rarr;</div>
-          </a>
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openClubGallery()">
+            <img src="assets/cryptor_club_hero.jpg" alt="Сайт клуба CRYPTOR" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+            <div style="font-size:0.82rem;font-weight:700;">Сайт клуба CRYPTOR (6 экранов)</div>
+          </div>
         </div>
       </div>
     </section>
@@ -2441,18 +2441,54 @@
       drawBg();
     }
   </script>
-  <div id="artModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(5,8,15,0.92);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out;">
-    <img id="artModalImg" src="" alt="" style="max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.6);" />
+  <div id="artModal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(5,8,15,0.94);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:24px;">
+    <button type="button" onclick="document.getElementById('artModal').style.display='none'" aria-label="Закрыть" style="position:fixed;top:20px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:1.4rem;cursor:pointer;">&times;</button>
+    <button type="button" id="artPrev" onclick="stepGallery(-1)" aria-label="Назад" style="display:none;position:fixed;left:20px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:1.6rem;cursor:pointer;">&#8249;</button>
+    <img id="artModalImg" src="" alt="" style="max-width:90vw;max-height:80vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.65);" />
     <div id="artModalCap" style="color:#e2e8f0;margin-top:14px;font-size:0.95rem;text-align:center;max-width:720px;"></div>
+    <button type="button" id="artNext" onclick="stepGallery(1)" aria-label="Вперед" style="display:none;position:fixed;right:20px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:1.6rem;cursor:pointer;">&#8250;</button>
   </div>
   <script>
-    function openArtifact(src, cap) {
-      document.getElementById('artModalImg').src = src;
-      document.getElementById('artModalCap').innerText = cap;
+    const CLUB_SLIDES = [
+      { src: 'assets/cryptor_club_hero.jpg', cap: '1/6 · Закрытое сообщество CRYPTOR: главный экран с продуктовой воронкой' },
+      { src: 'assets/cryptor_club_community.jpg', cap: '2/6 · Для кого комьюнити: сегментация по опыту и психотипу аудитории' },
+      { src: 'assets/cryptor_club_segments.jpg', cap: '3/6 · CRYPTOR CLUB сегодня: 44% с опытом, 26% новички, 25% профи, 0% лудоманы' },
+      { src: 'assets/cryptor_club_join.jpg', cap: '4/6 · Механика отбора и правил: дерзкий визуальный сторителлинг' },
+      { src: 'assets/cryptor_club_pricing.jpg', cap: '5/6 · Тарифная сетка Стандарт ($66-99/мес.) и Премиум ($125-199/мес.)' },
+      { src: 'assets/cryptor_club_longterm.jpg', cap: '6/6 · Долгосрочная философия клуба и удержание участников' }
+    ];
+    let galSlides = [];
+    let galIdx = 0;
+    function renderGallery() {
+      const s = galSlides[galIdx];
+      document.getElementById('artModalImg').src = s.src;
+      document.getElementById('artModalCap').innerText = s.cap;
+      const showNav = galSlides.length > 1 ? 'block' : 'none';
+      document.getElementById('artPrev').style.display = showNav;
+      document.getElementById('artNext').style.display = showNav;
       document.getElementById('artModal').style.display = 'flex';
     }
+    function openArtifact(src, cap) {
+      galSlides = [{ src, cap }];
+      galIdx = 0;
+      renderGallery();
+    }
+    function openClubGallery() {
+      galSlides = CLUB_SLIDES;
+      galIdx = 0;
+      renderGallery();
+    }
+    function stepGallery(delta) {
+      if (galSlides.length <= 1) return;
+      galIdx = (galIdx + delta + galSlides.length) % galSlides.length;
+      renderGallery();
+    }
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') document.getElementById('artModal').style.display = 'none';
+      const m = document.getElementById('artModal');
+      if (m.style.display === 'none') return;
+      if (e.key === 'Escape') m.style.display = 'none';
+      if (e.key === 'ArrowLeft') stepGallery(-1);
+      if (e.key === 'ArrowRight') stepGallery(1);
     });
   </script>
 </body>
