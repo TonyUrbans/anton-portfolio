@@ -1269,7 +1269,7 @@
             <span class="pulse-dot"></span>
             Открыт к ролям: COO · Head of Product · AI &amp; Growth
           </div>
-          <div style="display:flex;align-items:center;gap:18px;margin-bottom:16px;">
+          <div class="hero-person" style="display:flex;align-items:center;gap:18px;margin-bottom:16px;">
             <img src="assets/anton.jpg" alt="Антон Урбанович" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,158,11,0.5);box-shadow:0 8px 24px rgba(0,0,0,0.35);flex-shrink:0;" />
             <div>
               <h1 class="hero-title" style="margin-bottom:4px;font-size:clamp(1.9rem,3vw,2.65rem);line-height:1.05;">
@@ -1478,6 +1478,17 @@
         .artifacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         @media (max-width: 980px) { .artifacts-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) { .artifacts-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) {
+          html, body { overflow-x: hidden; max-width: 100%; }
+          .shell, .hero-grid, .hero-left, .hero-bento, .glass-card { min-width: 0; max-width: 100%; }
+          .nav-pill { padding: 8px 12px; gap: 8px; }
+          .nav-brand span { font-size: 0.9rem; }
+          .nav-cta { padding: 8px 12px; font-size: 0.8rem; }
+          .print-btn { display: none; }
+          .hero-person { flex-direction: column; align-items: flex-start !important; gap: 12px !important; }
+          .hero-title { font-size: 1.75rem !important; word-break: break-word; }
+          .status-chip { font-size: 0.72rem !important; white-space: normal !important; line-height: 1.35; }
+        }
       </style>
       <div style="margin-top:26px;">
         <div class="sec-eyebrow" style="margin-bottom:12px;">Подтвержденные артефакты (CRYPTOR) · кликните для увеличения</div>
