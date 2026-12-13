@@ -1480,10 +1480,12 @@
         @media (max-width: 600px) { .artifacts-grid { grid-template-columns: 1fr; } }
         @media (max-width: 640px) {
           html, body { overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; }
-          .page, .wrap, .container, .nav-wrap, nav, .hero-grid, .hero-left, .hero-bento, .glass-card { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
+          .wrapper { width: 100% !important; max-width: 100vw !important; padding: 0 12px 48px !important; box-sizing: border-box !important; overflow-x: hidden !important; }
+          .nav-shell, .nav-bar, .hero-grid, .hero-left, .hero-bento, .glass-card { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
+          .nav-bar { padding: 8px 12px !important; gap: 8px !important; }
+          .brand-mark span { font-size: 0.88rem !important; }
           .hero-left { padding: 20px 16px !important; }
           .hero-kicker { white-space: normal !important; line-height: 1.35 !important; }
-          .nav-brand span { font-size: 0.88rem !important; }
           .nav-cta { padding: 7px 10px !important; font-size: 0.78rem !important; }
           .print-btn { display: none !important; }
           .hero-person { flex-direction: column; align-items: flex-start !important; gap: 12px !important; }
