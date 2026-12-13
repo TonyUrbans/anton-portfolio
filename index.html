@@ -1263,14 +1263,14 @@
 
     <!-- SECTION 1: HERO -->
     <header class="hero-grid" id="top">
-      <div class="glass-card hero-left reveal visible" style="justify-content:space-between;gap:22px;">
+      <div class="glass-card hero-left reveal visible" style="justify-content:center;gap:22px;">
         <div>
-          <div class="status-chip" style="margin-bottom:18px;width:fit-content;">
+          <div class="status-chip" style="margin-bottom:16px;width:fit-content;">
             <span class="pulse-dot"></span>
             Открыт к ролям: COO · Head of Product · AI &amp; Growth
           </div>
           <div class="hero-person" style="display:flex;align-items:center;gap:18px;margin-bottom:16px;">
-            <img src="assets/anton.jpg" alt="Антон Урбанович" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,158,11,0.5);box-shadow:0 8px 24px rgba(0,0,0,0.35);flex-shrink:0;" />
+            <img src="assets/anton.jpg" alt="Урбанович Антон" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,158,11,0.5);box-shadow:0 8px 24px rgba(0,0,0,0.35);flex-shrink:0;" />
             <div>
               <h1 class="hero-title" style="margin-bottom:4px;font-size:clamp(1.9rem,3vw,2.65rem);line-height:1.05;">
                 Урбанович Антон
@@ -1278,10 +1278,15 @@
               <div class="hero-kicker" style="margin:0;font-size:0.82rem;letter-spacing:0.06em;">(AI) COO · Product · Архитектор роста</div>
             </div>
           </div>
-          <p class="hero-subtitle" style="margin-bottom:16px;font-size:1.02rem;line-height:1.55;">
+          <p class="hero-subtitle" style="margin-bottom:16px;font-size:1.04rem;line-height:1.55;">
             <strong>Снимаю операционку с собственника</strong> и связываю продукт, маркетинг, продажи, финансы и AI-системы (Antigravity, MCP, агенты) в единый механизм роста прибыли.
           </p>
-          <div style="font-size:0.84rem;color:var(--text-muted);font-weight:500;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="display:grid;gap:8px;margin-bottom:16px;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;font-size:0.84rem;color:var(--text-muted);">
+            <div><strong style="color:var(--gold);">01 · Операции:</strong> строю управляемую систему, KPI и ритм команд до 45 человек</div>
+            <div><strong style="color:var(--emerald);">02 · Деньги и продукт:</strong> нахожу узкое горло в воронке, продукте и юнит-экономике</div>
+            <div><strong style="color:var(--indigo);">03 · (AI)-рычаг:</strong> внедряю агентов, MCP и автоматизацию вместо раздувания ФОТ</div>
+          </div>
+          <div style="font-size:0.84rem;color:var(--text-muted);font-weight:500;">
             <strong style="color:var(--gold);">25 лет</strong> в бизнесе &nbsp;&middot;&nbsp; Команды <strong style="color:var(--text);">до 45 чел.</strong> &nbsp;&middot;&nbsp; EdTech &middot; Digital &middot; AI
           </div>
         </div>
@@ -1385,17 +1390,17 @@
 
         <div class="glass-card bento-kpi" data-jump-case="cryptor" style="justify-content:space-between;">
           <div>
-            <div class="bento-tag">
-              <span>AI-системы</span>
-              <span class="bento-badge badge-indigo">ФОТ -67% · 24/7</span>
+            <div class="bento-tag" style="gap:6px;">
+              <span style="white-space:nowrap;">AI-системы</span>
+              <span class="bento-badge badge-indigo">ФОТ -67%</span>
             </div>
             <div class="bento-num">3 &rarr; 1 пилот</div>
             <div class="bento-desc">рутину забрал ИИ: сотрудник правит алгоритмы и решает топ-кейсы</div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:12px;padding:10px 12px;margin-top:6px;">
-            <span style="font-size:1.25rem;letter-spacing:2px;opacity:0.78;" title="3 сотрудника в рутине">🤓😐😅</span>
-            <span style="font-size:1rem;color:var(--indigo);font-weight:700;">&rarr;</span>
-            <span style="font-size:1.3rem;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);border-radius:10px;padding:3px 9px;" title="1 довольный пилот + AI">😎 + 🤖</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:12px;padding:9px 11px;margin-top:6px;white-space:nowrap;">
+            <span style="font-size:1.15rem;letter-spacing:1px;opacity:0.8;" title="3 сотрудника в рутине">🤓😐😅</span>
+            <span style="font-size:0.95rem;color:var(--indigo);font-weight:700;">&rarr;</span>
+            <span style="font-size:1.15rem;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);border-radius:9px;padding:3px 8px;" title="1 довольный пилот + AI">😎+🤖</span>
           </div>
         </div>
       </div>
@@ -1446,38 +1451,41 @@
         <!-- Populated dynamically by JS for smooth interactive animations -->
       </div>
 
-      <!-- 4 Additional Scannable Proof Tiles -->
-      <div class="proof-strip">
-        <div class="glass-card proof-card">
-          <div>
-            <div class="proof-num">3 точки за 4 мес.</div>
-            <div class="proof-company">Lifehacker Coffee, ОАЭ</div>
+      <!-- Набросок экрана: Драма кейсов и эмоциональная добивка (под надиктовку деталей) -->
+      <div style="margin-top:28px;">
+        <div class="sec-eyebrow" style="margin-bottom:8px;">Запуски под давлением · драма, решения и результат</div>
+        <div class="proof-strip" style="margin-top:0;">
+          <div class="glass-card proof-card">
+            <div>
+              <div class="proof-num">3 точки за 4 мес.</div>
+              <div class="proof-company">Lifehacker Coffee, ОАЭ</div>
+            </div>
+            <div class="proof-text"><strong>Вызов:</strong> выход в Дубай с нуля без локального юрлица и под санкциями.<br/><strong>Итог:</strong> 3 кофейни за 4 мес., рентабельность 25%+ с первых недель.</div>
           </div>
-          <div class="proof-text">Вывел розницу в Дубай с нуля без локального юрлица и в условиях санкций. Первые недели показали рентабельность 25%+.</div>
-        </div>
 
-        <div class="glass-card proof-card">
-          <div>
-            <div class="proof-num">2 млн руб. / 2 дня</div>
-            <div class="proof-company">Академия Йоги (EdTech)</div>
+          <div class="glass-card proof-card">
+            <div>
+              <div class="proof-num">2 млн руб. / 2 дня</div>
+              <div class="proof-company">Академия Йоги (EdTech)</div>
+            </div>
+            <div class="proof-text"><strong>Вызов:</strong> нужен быстрый запуск массового продукта с нуля.<br/><strong>Итог:</strong> 50 CustDev-интервью, продукт за 19 900 руб. — 500 тыс. в 1-й день и 1,5 млн во 2-й.</div>
           </div>
-          <div class="proof-text">Провел 50 CustDev, собрал массовый продукт за 19 900 руб. и воронку с нуля: 500 тыс. руб. в 1-й день и 1,5 млн руб. во 2-й.</div>
-        </div>
 
-        <div class="glass-card proof-card">
-          <div>
-            <div class="proof-num">12 проектов в P&amp;L</div>
-            <div class="proof-company">SMMmedicine и «3-е место»</div>
+          <div class="glass-card proof-card">
+            <div>
+              <div class="proof-num">12 проектов в P&amp;L</div>
+              <div class="proof-company">SMMmedicine и «3-е место»</div>
+            </div>
+            <div class="proof-text"><strong>Вызов:</strong> разрозненная аналитика 12 клиник и новая партнерка EdTech.<br/><strong>Итог:</strong> единый P&amp;L-контур и привлечение первых 2 партнеров.</div>
           </div>
-          <div class="proof-text">Собрал единую аналитику и P&amp;L для 12 клиник одновременно; спроектировал партнерскую модель EdTech и привлек первых 2 партнеров.</div>
-        </div>
 
-        <div class="glass-card proof-card">
-          <div>
-            <div class="proof-num">0 руб. на разработку</div>
-            <div class="proof-company">AI-агенты и MCP (2024-2026)</div>
+          <div class="glass-card proof-card">
+            <div>
+              <div class="proof-num">0 руб. на разработку</div>
+              <div class="proof-company">(AI)-агенты и MCP (2024-2026)</div>
+            </div>
+            <div class="proof-text"><strong>Вызов:</strong> кратно ускорить рутину без штата программистов.<br/><strong>Итог:</strong> автономные LLM/MCP-пайплайны и AI-бот поддержки в Telegram.</div>
           </div>
-          <div class="proof-text">Собрал автономные пайплайны мониторинга, фильтрации и маршрутизации данных (LLM API + MCP) и AI-бота поддержки в Telegram.</div>
         </div>
       </div>
 
@@ -1510,17 +1518,17 @@
             <img src="assets/cryptor_before_after.jpg" alt="CRYPTOR до и после" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
             <div style="font-size:0.82rem;font-weight:700;">До/после: объем +147%, комиссии +96%</div>
           </div>
-          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_cohort.jpg', 'CRYPTOR: динамика комиссий по реферальной когорте Bybit (Апр 2024 - Мар 2025)')">
-            <img src="assets/cryptor_cohort.jpg" alt="CRYPTOR когорта" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_cohort.png', 'CRYPTOR: динамика комиссий по реферальной когорте Bybit (Апр 2024 - Мар 2025)')">
+            <img src="assets/cryptor_cohort.png" alt="CRYPTOR когорта" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
             <div style="font-size:0.82rem;font-weight:700;">Когортный рост комиссий Bybit</div>
           </div>
           <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_yt_studio.jpg', 'YouTube Studio CRYPTOR BLOG: 6,4 млн просмотров, 151 398 подписчиков, +86,4 тыс. за период')">
             <img src="assets/cryptor_yt_studio.jpg" alt="YouTube Studio" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
             <div style="font-size:0.82rem;font-weight:700;">YouTube: 6,4 млн просмотров, 151K</div>
           </div>
-          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_ctr.jpg', 'YouTube CTR-фабрика: 20+ превью на ролик (3 концепта x 5-8 итераций), замена обложки в 1-й час при низком CTR. Итог: средний CTR 6,9% на 50 млн показов, топ-ролики до 21,1%')">
-            <img src="assets/cryptor_ctr.jpg" alt="YouTube CTR 21.1%" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
-            <div style="font-size:0.82rem;font-weight:700;">CTR до 21,1% (20+ превью на видео)</div>
+          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_ctr.jpg', 'YouTube CTR-фабрика: 20+ превью на ролик (3 концепта x 5-8 итераций). Итог: средний CTR 6,9% на 50 млн показов, топ-ролики до 21,1%')">
+            <img src="assets/cryptor_ctr.jpg" alt="YouTube CTR 6.9% на 50M показов" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
+            <div style="font-size:0.82rem;font-weight:700;">CTR до 21,1% (50 млн показов)</div>
           </div>
           <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_premium.jpg', 'Упаковка продукта Bybit Premium (тариф с депозитом от 10 000$)')">
             <img src="assets/cryptor_premium.jpg" alt="Bybit Premium" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
@@ -1530,24 +1538,8 @@
             <img src="assets/cryptor_club_hero.jpg" alt="Сайт клуба CRYPTOR в Figma" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
             <div style="font-size:0.82rem;font-weight:700;">Сайт клуба CRYPTOR (Figma) &rarr;</div>
           </a>
-          <div class="glass-card" style="padding:12px;cursor:zoom-in;" onclick="openArtifact('assets/cryptor_club_segments.jpg', 'Сегментация аудитории CRYPTOR CLUB (44% с опытом, 26% новички, 25% продвинутые, 5% профи)')">
-            <img src="assets/cryptor_club_segments.jpg" alt="Сегментация CRYPTOR CLUB" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;" />
-            <div style="font-size:0.82rem;font-weight:700;">Сегментация клуба (168 &rarr; 1 000)</div>
-          </div>
         </div>
       </div>
-
-      <div id="artModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(5,8,15,0.9);z-index:999;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out;">
-        <img id="artModalImg" src="" alt="" style="max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.6);" />
-        <div id="artModalCap" style="color:#e2e8f0;margin-top:12px;font-size:0.92rem;text-align:center;"></div>
-      </div>
-      <script>
-        function openArtifact(src, cap) {
-          document.getElementById('artModalImg').src = src;
-          document.getElementById('artModalCap').innerText = cap;
-          document.getElementById('artModal').style.display = 'flex';
-        }
-      </script>
     </section>
 
     <!-- SECTION 3: VISUAL CAREER TRACK -->
@@ -2448,6 +2440,20 @@
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       drawBg();
     }
+  </script>
+  <div id="artModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(5,8,15,0.92);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out;">
+    <img id="artModalImg" src="" alt="" style="max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.6);" />
+    <div id="artModalCap" style="color:#e2e8f0;margin-top:14px;font-size:0.95rem;text-align:center;max-width:720px;"></div>
+  </div>
+  <script>
+    function openArtifact(src, cap) {
+      document.getElementById('artModalImg').src = src;
+      document.getElementById('artModalCap').innerText = cap;
+      document.getElementById('artModal').style.display = 'flex';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') document.getElementById('artModal').style.display = 'none';
+    });
   </script>
 </body>
 </html>
