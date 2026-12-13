@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карьерная воронка - Антон Урбанович</title>
+<style>
+  :root {
+    --bg: #0c0e14;
+    --surface: #141720;
+    --surface-2: #1b1f2c;
+    --border: #252b3b;
+    --text: #edf1f8;
+    --text-2: #b9c3d8;
+    --muted: #7c879f;
+    --accent: #638cff;
+    --gold: #eab354;
+    --green: #45c486;
+    --red: #e06363;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 24px 24px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1260px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active { background: var(--surface-2); color: var(--text); }
+  .tab-btn:hover:not(.active) { color: var(--text-2); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Global filter toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+  }
+  .tb-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tb-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .f-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .f-btn:hover { color: var(--text); border-color: #3a435a; }
+  .f-btn.active { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+  .tb-input {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  /* Multi-select dropdown */
+  .ms-wrap { position: relative; display: inline-block; }
+  .ms-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ms-btn:hover { border-color: #3a435a; }
+  .ms-btn.has-filter { border-color: var(--accent); }
+  .ms-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    z-index: 100;
+  }
+  .ms-menu.open { display: block; }
+  .ms-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 4px 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+  }
+  .ms-actions button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ms-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .ms-item:hover { background: var(--surface-2); color: var(--text); }
+  .ms-item input { accent-color: var(--accent); cursor: pointer; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .kpi-val { font-size: 28px; font-weight: 700; margin: 8px 0 6px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .tier-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tier-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+  }
+  .tier-pill.t9 { border-color: rgba(234, 179, 84, 0.45); color: var(--gold); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .panel h2 { font-size: 15px; font-weight: 600; }
+  .panel-note { font-size: 12px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; user-select: none; }
+  th.sortable { cursor: pointer; }
+  th.sortable:hover { color: var(--text); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255, 255, 255, 0.02); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .chip-active { color: var(--green); border-color: rgba(69,196,134,0.3); }
+  .chip-testing { color: var(--gold); border-color: rgba(234,179,84,0.3); }
+  .chip-deleted { color: var(--red); border-color: rgba(224,99,99,0.3); }
+  .chip-gold { color: var(--gold); border-color: rgba(234,179,84,0.4); }
+
+  .bar-track {
+    background: var(--surface-2);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    width: 66px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+  .chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 195px;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .day-col {
+    flex: 1;
+    min-width: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .day-top { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .day-bars { display: flex; align-items: flex-end; gap: 3px; height: 135px; }
+  .bar-v { width: 11px; border-radius: 3px 3px 0 0; }
+  .day-lbl { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  .skill-list { display: flex; flex-direction: column; gap: 12px; }
+  .skill-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 820px) { .skill-card { grid-template-columns: 1fr; } }
+  .skill-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .skill-meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .skill-action { font-size: 13px; color: var(--text-2); }
+  .skill-action strong { color: var(--green); font-weight: 600; }
+
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 78px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 11px;
+    font-size: 13px;
+  }
+  .funnel-bar-bg { background: var(--surface-2); height: 22px; border-radius: 6px; overflow: hidden; }
+  .funnel-bar { height: 100%; border-radius: 6px; }
+  .notice {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(234, 179, 84, 0.08);
+    border: 1px solid rgba(234, 179, 84, 0.25);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .k-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    max-height: 560px;
+    overflow-y: auto;
+  }
+  .k-col-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .k-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .k-card-title { font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+  .k-card-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .k-tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+  .k-card-meta { color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Карьерная воронка</h1>
+      <div class="subtitle">Антон Урбанович · Обновлено: <span id="updatedAt"></span> · В работу уходят все роли ★ 7+</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('sources', this)">1. Каналы и источники</button>
+      <button class="tab-btn" onclick="switchTab('skills', this)">2. Резюме и Skill-Gap</button>
+      <button class="tab-btn" onclick="switchTab('funnel', this)">3. Воронка и TickTick</button>
+    </div>
+  </header>
+
+  <!-- GLOBAL FILTER TOOLBAR -->
+  <div class="toolbar">
+    <div class="tb-group" id="periodButtons">
+      <span class="tb-label">Период:</span>
+      <button class="f-btn" data-p="1" onclick="setPeriod('1', this)">Сегодня</button>
+      <button class="f-btn" data-p="3" onclick="setPeriod('3', this)">3 дня</button>
+      <button class="f-btn" data-p="7" onclick="setPeriod('7', this)">Неделя</button>
+      <button class="f-btn active" data-p="all" onclick="setPeriod('all', this)">Все время</button>
+      <input type="date" id="dateFrom" class="tb-input" onchange="onCustomDate()">
+      <span style="color:var(--muted);font-size:12px">-</span>
+      <input type="date" id="dateTo" class="tb-input" onchange="onCustomDate()">
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">Звезды:</span>
+      <button class="f-btn active" data-r="0" onclick="setMinRating(0, this)">Все</button>
+      <button class="f-btn" data-r="7" onclick="setMinRating(7, this)">★ 7+</button>
+      <button class="f-btn" data-r="8" onclick="setMinRating(8, this)">★ 8+</button>
+      <button class="f-btn" data-r="9" onclick="setMinRating(9, this)">★ 9+</button>
+      <div class="ms-wrap" id="sourceDropdown">
+        <button class="ms-btn" id="sourceBtn" onclick="toggleSourceMenu(event)">Источники: Все ▾</button>
+        <div class="ms-menu" id="sourceMenu" onclick="event.stopPropagation()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1 -->
+  <section id="tab-sources" class="tab-pane active">
+    <div class="kpi-grid" id="kpiSources"></div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Динамика поступлений по дням</h2>
+          <div class="panel-note">
+            <span style="color:#4a5568">■</span> Всего &nbsp;
+            <span style="color:#638cff">■</span> 7+ &nbsp;
+            <span style="color:#eab354">■</span> 9+
+          </div>
+        </div>
+        <div class="chart-wrap" id="dailyChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Накопительная отдача источников</h2>
+          <div class="panel-note">Клик по заголовку - сортировка</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortSources('name')">Источник</th>
+              <th class="num sortable" onclick="sortSources('total')">Всего</th>
+              <th class="num sortable" onclick="sortSources('c7')">★ 7+</th>
+              <th class="num sortable" onclick="sortSources('c8')">8+</th>
+              <th class="num sortable" onclick="sortSources('c9')">9+</th>
+              <th class="num sortable" onclick="sortSources('pct7')">Выход 7+</th>
+            </tr>
+          </thead>
+          <tbody id="sourcesTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Пульс и ротация Telegram-каналов</h2>
+        <div class="tb-group" id="chFilters">
+          <button class="f-btn active" onclick="filterChannels('all', this)">Все</button>
+          <button class="f-btn" onclick="filterChannels('active', this)">Активные</button>
+          <button class="f-btn" onclick="filterChannels('testing', this)">На проверке</button>
+          <button class="f-btn" onclick="filterChannels('deleted', this)">Исключенные</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Канал</th><th>Фокус</th><th>Статус</th><th class="num">Топ 8+</th><th>Вердикт / причина</th></tr>
+        </thead>
+        <tbody id="channelsTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-skills" class="tab-pane">
+    <div class="kpi-grid" id="kpiSkills"></div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Приоритетный список навыков и барьеров (Skill-Gap)</h2>
+        <div class="panel-note">Пересчитывается под выбранный период и источник</div>
+      </div>
+      <div class="skill-list" id="skillsList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Вакансии по фильтрам</h2>
+        <div class="panel-note">Клик по заголовку - сортировка</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" onclick="sortVacancies('date')">Дата</th>
+            <th class="num sortable" onclick="sortVacancies('rating')">Оценка</th>
+            <th class="sortable" onclick="sortVacancies('company')">Компания и роль</th>
+            <th class="sortable" onclick="sortVacancies('source')">Источник</th>
+            <th class="sortable" onclick="sortVacancies('status')">Статус</th>
+            <th>Риск / вопрос</th>
+          </tr>
+        </thead>
+        <tbody id="starVacanciesTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-funnel" class="tab-pane">
+    <div class="kpi-grid" id="kpiFunnel"></div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Воронка от разбора до оффера</h2>
+          <div class="panel-note">По выбранному периоду и источнику</div>
+        </div>
+        <div id="funnelBars"></div>
+        <div class="notice">
+          <strong>Важно по откликам в Telegram:</strong> часть отправленных сообщений рекрутеры еще не открыли.
+          Разделяем доставляемость (первая строка с названием роли + фоллоу-ап утром в будни) и конверсию самого резюме.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Разбивка по категориям</h2>
+          <div class="panel-note">Сравнение внутри треков</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Категория</th>
+              <th class="num">Всего</th>
+              <th class="num">7+ / 8+ / 9+</th>
+              <th class="num">Отклики</th>
+              <th class="num">Ответы</th>
+            </tr>
+          </thead>
+          <tbody id="catTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Живая доска TickTick (💼Поиск)</h2>
+        <div class="tb-group" id="sphereFilters"></div>
+      </div>
+      <div class="kanban" id="kanbanBoard"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"updated_at": "13.12.2026 16:15", "min_date": "2026-11-30", "max_date": "2026-12-13", "tg_meta": {"live": 11, "target": 15, "testing": 4, "deleted": 17}, "vacancies": [{"date": "2026-12-13", "date_ru": "13 дек", "company": "ООО Продамус", "role": "Product Manager (Middle)", "url": "https://izhevsk.hh.ru/vacancy/139942369", "category": "COO / Операционный директор", "rating": 7, "salary": "200-230 тыс. руб. до вычета (ТК РФ) / Удаленно", "status": "Отклонено (<8)", "risk": "Знакомый EdTech-инфраструктурный сервис, но вилка 174-200 тыс. руб. на руки на нижней границе и возможна СБ", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "SONOX", "role": "Коммерческий директор (CCO)", "url": "https://izhevsk.hh.ru/vacancy/140009284", "category": "COO / Операционный директор", "rating": 7, "salary": "200-400 тыс. руб. на руки (ГПХ/ИП) / Удаленно", "status": "Отклонено (<8)", "risk": "Сильная вилка и удаленка, но специфика товарного бренда на WB/Ozon/М.Видео (не приоритетный домен)", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "NDA (Криптокошелек, h.careers)", "role": "Performance Marketing Manager", "url": "https://h.careers/mentee/plus/jobs/1d4892c8-20f1-4ffa-a0de-20cfbc861438", "category": "COO / Операционный директор", "rating": 7, "salary": "от 834 тыс. руб. / Удаленно (мир)", "status": "Отклонено (<8)", "risk": "Высокая вилка и крипто-домен, но роль руками в закупке трафика от 10k$/мес и вероятный рабочий английский", "next_touch": "-", "source": "h.careers"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Издательство МИФ", "role": "Продуктовый маркетолог", "url": "https://izhevsk.hh.ru/vacancy/140417084", "category": "COO / Операционный директор", "rating": 7, "salary": "около 207 тыс. руб. (по h.careers) / Удаленно", "status": "Отклонено (<8)", "risk": "Бюджет на границе минимума 200 тыс. руб. и в МИФ уже взята в работу роль Продакта (около 244 тыс. руб.)", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "ООО Зерокодер", "role": "Руководитель комьюнити", "url": "https://izhevsk.hh.ru/vacancy/139826484", "category": "COO / Операционный директор", "rating": 8, "salary": "170-250 тыс. руб. до вычета / Удаленно", "status": "В работе (подготовка)", "risk": "Проверить выход на верхнюю границу вилки (от 200 тыс. руб. на руки)", "next_touch": "2026-12-14", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "ООО ДС-Софт (Consul AI)", "role": "Менеджер по развитию IT-продукта", "url": "https://izhevsk.hh.ru/vacancy/140419620", "category": "Проектная работа", "rating": 8, "salary": "130-250 тыс. руб. на руки (частичная занятость) / Удаленно", "status": "В работе (подготовка)", "risk": "Ранняя стадия стартапа (Сколково) - проверить бюджет и структуру оплаты", "next_touch": "2026-12-14", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Сотка (EdTech)", "role": "Партнер по growth-маркетингу и продукту", "url": "https://izhevsk.hh.ru/vacancy/140306223", "category": "Проектная работа", "rating": 9, "salary": "до 300 000 руб. до вычета (ГПХ) / Удаленно", "status": "В работе (подготовка)", "risk": "Уточнить долю фикса и KPI в ГПХ-модели", "next_touch": "2026-12-14", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Хекслет", "role": "CMO / Директор по маркетингу", "url": "https://h.careers/mentee/plus/jobs/74ff63be-2451-4447-b2ef-3e379b502bda", "category": "COO / Операционный директор", "rating": 9, "salary": "от 350 000 руб. / уточнить удаленку", "status": "В работе (подготовка)", "risk": "В карточке h.careers не проставлен тег удаленки - подтвердить формат на первом контакте", "next_touch": "2026-12-14", "source": "h.careers"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Продуктовая компания (Литва / мир)", "role": "Product Manager (личный кабинет, Claude)", "url": "https://lnkd.in/p/dGVDMsZq", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно из любой страны", "status": "Отклонено (<8)", "risk": "Отклик через LinkedIn на английском, не указаны название компании, вилка и ограничения найма из РФ", "next_touch": "-", "source": "Telegram / LinkedIn"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Авито", "role": "Ведущий продакт-менеджер (логистика и предоплата)", "url": "https://career.avito.com/publications/upravlenie-produktom/d3eb6cec-008d-4fa7-9ca4-cf24b3793030/", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ, ДМС) / Удаленно", "status": "Отклонено (<8)", "risk": "Нет опыта в логистических сценариях и расчетах предоплаты/возврата на классифайде, плюс возможная СБ крупной корпорации", "next_touch": "-", "source": "Telegram / прямые сайты"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Roistat", "role": "Тимлид группы аккаунтинга", "url": "https://careerspace.app/job/274072", "category": "COO / Операционный директор", "rating": 8, "salary": "221-305 тыс. руб. (ТК РФ, ДМС) / Удаленно", "status": "В работе (подготовка)", "risk": "Возможна проверка СБ при белом ТК РФ и нужно убедить, что не оверквалифайд для тимлида", "next_touch": "2026-12-14", "source": "Telegram / careerspace"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Trust Wallet (BNB Chain)", "role": "Senior Product Manager - Social Trading (Web3)", "url": "https://hirify.me/jobs/1590244-senior-social-trading-manager", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Удаленно (мир)", "status": "Отклонено (<8)", "risk": "Знакомый крипто-трейдинг домен (CRYPTOR), но требует 6+ лет Senior PM в DeFi/on-chain, устный английский и есть риск санкционных ограничений для резидентов РФ", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Symmetry", "role": "Product Manager (AI, B2C Apps)", "url": "https://hirify.me/jobs/1599584-product-manager-ai-b2c-apps", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана + квартальный бонус 25-50% / Удаленно (мир)", "status": "Отклонено (<8)", "risk": "Подписные B2C-продукты личностного роста и AI-first процесс, но требует устный английский на ежедневных стендапах и опыт A/B-экспериментов в мобильных B2C-приложениях", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Издательство МИФ", "role": "Продакт-менеджер (интернет-магазин)", "url": "https://hh.ru/vacancy/139662012", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ, ДМС) / Удаленно (РФ)", "status": "В работе (подготовка)", "risk": "Взято в работу по решению Антона; проверить бюджет >=200 тыс. руб. net и возможную СБ при ТК РФ", "next_touch": "2026-12-13", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "edna", "role": "Продакт-менеджер (MarTech)", "url": "https://hh.ru/vacancy/139255445", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ, ДМС) / Удаленно (РФ)", "status": "В работе (подготовка)", "risk": "Взято в работу по решению Антона; проверить бюджет >=200 тыс. руб. net и возможную СБ при ТК РФ", "next_touch": "2026-12-13", "source": "HH.ru"}, {"date": "2026-12-13", "date_ru": "13 дек", "company": "Gravity Field", "role": "Growth Product Manager / продуктовый аналитик (AI)", "url": "https://hirify.me/jobs/1590266-growth-product-manager-ai", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / формат не указан", "status": "В работе (подготовка)", "risk": "Взято в работу по решению Антона; уточнить формат и вилку (контакт ceo@gravityfield.ai)", "next_touch": "2026-12-13", "source": "Hirify"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Компэл", "role": "Менеджер проектов автоматизации на B2B рынке", "url": "https://h.careers/job/f5159d09-8d8b-4ea7-8d10-bf099040fd21", "category": "COO / Операционный директор", "rating": 6, "salary": "200-300 тыс. руб. / Удаленно", "status": "Отклонено (<8)", "risk": "Роль системного PM/бизнес-аналитика (BPMN, вывод из легаси-монолита, логистика/закупки) без влияния на продукт и P&L", "next_touch": "-", "source": "h.careers"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Appbooster", "role": "Product Manager (B2B, SaaS)", "url": "https://h.careers/job/4ac8008d-cf8c-495d-a50e-732331b998a8", "category": "COO / Операционный директор", "rating": 7, "salary": "250-350 тыс. руб. / Удаленно", "status": "Отклонено (<8)", "risk": "Сильная компания и целевая вилка, но технически тяжелый AdTech-продукт (атрибуция, Adjust/AppsFlyer, БД) без прямого мобильного опыта", "next_touch": "-", "source": "h.careers"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "STARTRIBE", "role": "AI Product Manager", "url": "https://hirify.me/jobs/1590247-ai-product-manager", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (Service Agreement) / Удаленно", "status": "Отклонено (<8)", "risk": "Сильный AI/MCP стек и русскоязычная команда, но требует бэкграунд разработчика/enterprise-платформ (ERP/SDK/on-prem) и английский B2", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "СНТклуб", "role": "Коммерческий директор (CCO)", "url": "https://h.careers/job/c71aa89a-6223-479f-8954-3e40c57bac89", "category": "COO / Операционный директор", "rating": 8, "salary": "350-500 тыс. руб. (ТК РФ) / Удаленно", "status": "Отклик отправлен", "risk": "Требуют опыт продаж B2B SaaS / бух-подписок (упаковать переносимость из франчайзинга/агентства) и возможна СБ при ТК РФ", "next_touch": "2026-12-16", "source": "h.careers"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Онлайн-школа Фоксфорд", "role": "Продуктовый менеджер (Growth/EdTech)", "url": "https://hirify.me/jobs/1596814-growth-product-manager-edtech", "category": "COO / Операционный директор", "rating": 9, "salary": "не указана (ТК РФ, ДМС) / Удаленно (РФ)", "status": "Отклик отправлен", "risk": "Грейд указан middle (указали ожидания 200-250 тыс. руб. net), возможна проверка СБ при ТК РФ", "next_touch": "2026-12-15", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Международный CareerTech (@ishashkina)", "role": "Head of Growth & Monetization", "url": "", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно (уточнить)", "status": "Скрининг / Созвон", "risk": "Перевод от рекрутера @ishashkina под кейс CRYPTOR CLUB; уточнить вилку, формат и требования к устному английскому", "next_touch": "2026-12-11", "source": "Telegram"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Ekleft", "role": "Продакт-менеджер (AI-прототипы)", "url": "https://hirify.me/jobs/1589065-prodakt-menedzer-ai", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно (РФ)", "status": "Отклонено (<8)", "risk": "Точный матч по вайб-кодингу/прототипам ИИ-агентов, но роль про hands-on прототипы и тестирование кода, плюс разговорный B2", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "ZT (Защищенные телекоммуникации)", "role": "Product Manager", "url": "https://zt.team/#rec1160845866", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ, ДМС) / Удаленно", "status": "Отклонено (<8)", "risk": "Точный матч по воронкам, CustDev, P&L витрин и Claude, но не указана вилка, специфика телеком-сервиса и возможна СБ", "next_touch": "-", "source": "Telegram / прямые сайты"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "AI-платформа поиска работы (NDA)", "role": "Growth Product Manager", "url": "https://linkedin.com/posts/alesia-suhotskaya-28024219a_hiring-growthproductmanager-productmanagement-activity-7533511203726389248-lFvt", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно (CET +-2)", "status": "Отклонено (<8)", "risk": "Сильный подписной AI-продукт, но требует опыт Web2App/Web2Web, Amplitude/A/B, английский и график CET +-2", "next_touch": "-", "source": "Telegram / LinkedIn"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Askona", "role": "Руководитель коммерческого направления интернет-продаж", "url": "https://careerspace.app/job/274129", "category": "COO / Операционный директор", "rating": 7, "salary": "273-394 тыс. руб. / Москва гибрид", "status": "Отклонено (<8)", "risk": "Целевая вилка и точный управленческий ритм, но гибрид в Москве и требование 5+ лет именно в e-commerce/ритейле", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Онмун", "role": "CPO / Chief Product Officer", "url": "https://lnkd.in/p/db2TmSmH", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Сильная CPO-роль на удаленке, но домен маркетплейса игровых скинов (мультиплатформа) и жесткий упор на культуру A/B-тестов", "next_touch": "-", "source": "Telegram / LinkedIn"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "FinTech NDA (ID: 2853)", "role": "Заместитель операционного директора (FinTech)", "url": "https://hirify.me/jobs/1596773-zamestitel-operacionnogo-direktora-fintech", "category": "COO / Операционный директор", "rating": 8, "salary": "оклад + KPI (оплата в крипте) / Удаленно (5/2 МСК)", "status": "Отклик отправлен", "risk": "Закрытый заказчик (уточнить легальность/исключить iGaming на скрининге), указали 3000-4000$ net", "next_touch": "2026-12-15", "source": "Hirify"}, {"date": "2026-12-11", "date_ru": "11 дек", "company": "Employ City", "role": "AI Product Manager", "url": "https://hirify.me/jobs/1590898-ai-product-manager-llm", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно (РФ)", "status": "Отклик отправлен", "risk": "Не указана вилка (проверить бюджет от 250-300 тыс. руб. на руки); уточнить баланс продукт/бизнес vs системный анализ", "next_touch": "2026-12-16", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Онлайн-касса.ру", "role": "Руководитель офиса / B2B-направления", "url": "https://t.me/work_for_top/4877", "category": "COO / Операционный директор", "rating": 6, "salary": "фикс не указан (доход от результата) / Удаленно, гибрид или офис", "status": "Отклонено (<8)", "risk": "Не указан фиксированный оклад (риск чистого %), жесткие требования по 1С и B2B-интеграторству", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "IPRoyal", "role": "Product Manager (Self-Serve)", "url": "https://hirify.me/jobs/1569299-product-manager-self-serve", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно (мир)", "status": "Отклонено (<8)", "risk": "Прокси-домен, 200+ откликов, устный английский в работе и неясность найма/оплаты в РФ", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Учи.ру (VK)", "role": "Special Projects Manager / Business Development Manager", "url": "https://lnkd.in/p/eAjHpPgG", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Формат не указан", "status": "Отклонено (<8)", "risk": "Не указаны формат (вероятно Москва) и вилка; уклон в активный холодный B2B-хантинг крупных брендов и СБ VK", "next_touch": "-", "source": "Telegram / LinkedIn"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Яндекс (Яндекс 360)", "role": "Ведущий продакт-менеджер в Яндекс Презентации", "url": "https://hirify.me/jobs/1556917-lead-product-manager-presentations", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно (РФ)", "status": "Отклонено (<8)", "risk": "Нет опыта в облачных редакторах документов/презентаций уровня Workspace/Notion, нет вилки и возможная СБ при ТК РФ", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Авито", "role": "Руководитель по развитию малого и среднего бизнеса", "url": "https://facancy.ru/vacancies/rukovoditel-po-razvitiiu-malogo-i-srednego-biznesa-v-avito-1", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Москва", "status": "Отклонено (<8)", "risk": "Локация Москва (удаленка не указана), доказательство инкремента на контрольных группах и риск корпоративной СБ", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Finlead.team", "role": "Head of Product (подписочные web-сервисы)", "url": "https://hirify.me/jobs/1566056-head-of-product-subscription-web-services", "category": "COO / Операционный директор", "rating": 5, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Серый домен (финансовые CPA-витрины, SMS и рекуррентные списания в KZ/ZA/PE), нет вилки и деталей", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "B2B AI SaaS для клиник (Hirify)", "role": "Founding Product Manager (AI SaaS)", "url": "https://hirify.me/jobs/1579885-founding-product-manager-ai-saas", "category": "COO / Операционный директор", "rating": 8, "salary": "фикс + опцион/бонус / Удаленно (CET - CET+4)", "status": "В работе (подготовка)", "risk": "Не указан размер фикса (проверить от 150 тыс. руб.+) и ранняя стадия проекта с запуском в Польше (контакт @ElenaChe530)", "next_touch": "2026-12-11", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Циан", "role": "Заместитель коммерческого директора направления «Маркетинг для бизнеса»", "url": "https://www.cian.ru/career/vacancies/6471/", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана (ТК РФ, ДМС) / Удаленно", "status": "Отклик отправлен", "risk": "Не указана вилка, уклон в B2B-маркетинг недвижимости и возможная проверка СБ при ТК РФ", "next_touch": "2026-12-14", "source": "Telegram / прямые сайты"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Детский EdTech (Hirify)", "role": "COO (EdTech)", "url": "https://hirify.me/jobs/1427699-coo-edtech", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Формат не указан", "status": "Отказ / Архив", "risk": "Отказ по масштабу EdTech-операций; рекрутер @ishashkina перевела на роль Head of Growth & Monetization", "next_touch": "-", "source": "Hirify"}, {"date": "2026-12-10", "date_ru": "10 дек", "company": "Морозилка Скул", "role": "Руководитель направления репетиторов", "url": "https://hirify.me/jobs/1417108-rukovoditel-napravleniia-repetitorov-v-onlain-skolu-morozilka", "category": "COO / Операционный директор", "rating": 9, "salary": "обсуждается индивидуально / Удаленно (РФ)", "status": "Отклик отправлен", "risk": "Не указана вилка (проверить порог от 150 тыс. руб. на руки) и текущий масштаб школы (контакт @Your_sleeping_dreams)", "next_touch": "2026-12-13", "source": "Hirify"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "AI-инфлы (США, контент-фабрика)", "role": "Руководитель отдела продакшена", "url": "", "category": "COO / Операционный директор", "rating": 9, "salary": "до 4 000$ на руки (ИП/СЗ/ГПХ) / Удаленно", "status": "Отклик отправлен", "risk": "Уточнить техническую глубину по кодекам/API и старт вилки на испытательный", "next_touch": "2026-12-12", "source": "Прямой контакт / TG"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "SARKISIAN", "role": "Исполнительный директор онлайн-школы / CEO образовательного направления", "url": "", "category": "COO / Операционный директор", "rating": 10, "salary": "от 250 000 руб. на руки + KPI / Удаленно", "status": "Отклик отправлен", "risk": "Уточнить техническую поддержку GetCourse/методистов и долю фикса/бонуса (200 vs 250 тыс. руб.)", "next_touch": "2026-12-12", "source": "Прямой контакт / TG"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "Дмитрий Коробов (общепит/доставка/киберспорт)", "role": "Операционный директор / исполнительный директор", "url": "", "category": "Правая рука руководителя", "rating": 8, "salary": "не указана (оклад + KPI) / Удаленно, гибрид или офис", "status": "Отклик отправлен", "risk": "Не указана вилка (риск бюджета под бизнес-ассистента) и уточнить удаленку vs переезд", "next_touch": "2026-12-12", "source": "Прямой контакт / TG"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "ГК «ЗДОРОВ»", "role": "Операционный директор (COO)", "url": "", "category": "COO / Операционный директор", "rating": 8, "salary": "от 250 000 руб. на руки / Удаленно", "status": "В работе (подготовка)", "risk": "Проверить глубину вовлечения в производство/B2G и прозрачность каналов продаж (исключить агрессивный телемаркетинг)", "next_touch": "2026-12-09", "source": "Прямой контакт / TG"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "Нетология", "role": "Руководитель отдела контекстной рекламы", "url": "https://netology.ru/job/cc117db3-417c-47dd-8f6f-d661dea826b4", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана (ТК РФ, ДМС) / Удаленно (РФ)", "status": "Отклонено (<8)", "risk": "Жесткое требование практической экспертизы руками в Яндекс Директе и бюджетов от 10 млн руб./мес. на контекст", "next_touch": "-", "source": "Telegram / прямые сайты"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "Sumsub", "role": "Product Manager (Growth)", "url": "https://careers.sumsub.com/jobs/8456327-product-manager-growth", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (зависит от локации) / Удаленно (мир)", "status": "Отклонено (<8)", "risk": "Требует свободный устный английский (от C1) для глобальной команды, нет опыта B2B SaaS-дашбордов и не подтвержден найм в РФ", "next_touch": "-", "source": "Telegram / прямые сайты"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "PriceCube", "role": "Growth Product Manager", "url": "https://t.me/product_manager_vakansii/218", "category": "COO / Операционный директор", "rating": 7, "salary": "120-200 тыс. руб. до вычета (~104-174 тыс. руб. на руки) / Удаленно", "status": "Отклонено (<8)", "risk": "Выход от 150 тыс. руб. на руки только по верхней границе (~175 тыс. руб. гросс+) и нет опыта в маркетплейсах/PLG SaaS", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-09", "date_ru": "9 дек", "company": "ШЕФМАРКЕТ", "role": "Директор по маркетингу (CMO)", "url": "https://facancy.ru/vacancies/direktor-po-marketingu-v-foodtech-kompaniiu-shef-market-6", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана (ТК РФ, ДМС) / Удаленно", "status": "Отклик отправлен", "risk": "Не указана вилка; foodtech/meal-kit специфика, уклон в PR/инфлюенс/бренд и возможная проверка СБ при ТК РФ", "next_touch": "2026-12-16", "source": "Telegram / facancy"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "SportZania", "role": "Директор по развитию / Коммерческий директор B2B", "url": "", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (фикс + годовой бонус) / Гибрид (Москва)", "status": "Отклик отправлен", "risk": "Гибрид в Москве без подтвержденной удаленки и без вилки (уточняем удаленку с командировками / бюджет под переезд)", "next_touch": "2026-12-10", "source": "Прямой контакт / TG"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "РА Натальи Егоровой (клиент CCO)", "role": "Коммерческий директор (CCO)", "url": "", "category": "COO / Операционный директор", "rating": 8, "salary": "от 500 000 руб. на руки / Удаленно", "status": "Отклик отправлен", "risk": "Закрытый клиент кадрового агентства: на скрининге уточнить отрасль и долю фикса/бонуса", "next_touch": "2026-12-10", "source": "Прямой контакт / TG"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "Kids360", "role": "Product Manager", "url": "https://t.me/product_manager_vakansii/212", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Не указана вилка, мобильное B2C-приложение (iOS/Android) и отклик через LinkedIn", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "Кадровое агентство Марии Консмановой", "role": "Коммерческий директор в школу парных танцев", "url": "https://hh.ru/vacancy/140209000", "category": "COO / Операционный директор", "rating": 7, "salary": "от 250 тыс. руб. на руки / Можно удаленно", "status": "Отклонено (<8)", "risk": "Не проверена полная карточка (возможны офлайн-процессы в Москве и специфика школы танцев)", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "Онлайн-школа Тетрика", "role": "Руководитель отдела продаж (удержание/retention)", "url": "https://hh.ru/vacancy/140205310", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно (ТК РФ)", "status": "Отклонено (<8)", "risk": "Не указана вилка, уклон в крупный РОП/КЦ до 90 чел. и возможная проверка СБ при ТК РФ", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "AnyClass", "role": "Руководитель онлайн-школы", "url": "https://hh.ru/vacancy/140207685", "category": "COO / Операционный директор", "rating": 7, "salary": "от 250 тыс. руб. до вычета / Удаленно (ТК РФ)", "status": "Отклик отправлен", "risk": "Жесткий фильтр: 20 млн руб./мес. в мягкой нише (заход через кейсы CRYPTOR 25 млн + Академия Йоги)", "next_touch": "2026-12-12", "source": "HH.ru"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "ООО ВИРТУ СИСТЕМС", "role": "Консультант по ИИ-продукту для маркетологов", "url": "https://hh.ru/vacancy/139994175", "category": "Проектная работа", "rating": 8, "salary": "не указана / Удаленно (подработка 3 мес.)", "status": "В работе (подготовка)", "risk": "Не указана оплата и частичная занятость (заявлен старт с 7 декабря)", "next_touch": "2026-12-07", "source": "HH.ru"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "Dexsys", "role": "Руководитель отдела внедрения и поддержки", "url": "https://hh.ru/vacancy/140061599", "category": "Переходный этап в Ижевске", "rating": 8, "salary": "не указана / Ижевск (офис)", "status": "В работе (подготовка)", "risk": "Не указана вилка (сразу проверить порог от 150 тыс. руб.+) и офлайн-график в Ижевске", "next_touch": "2026-12-07", "source": "HH.ru"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "ИП Межова Т.В.", "role": "Операционный директор (Performance агентство)", "url": "https://hh.ru/vacancy/140185154", "category": "COO / Операционный директор", "rating": 9, "salary": "180-250 тыс. руб. на руки / Удаленно (ГПХ СМЗ/ИП)", "status": "Отклик отправлен", "risk": "Формат ИП/СМЗ (учесть риск ФССП при расчетах на ИП); полное попадание по performance-агентству", "next_touch": "2026-12-15", "source": "HH.ru"}, {"date": "2026-12-07", "date_ru": "7 дек", "company": "Matrius", "role": "Product Owner в онлайн-школу (детское направление)", "url": "https://hh.ru/vacancy/140207591", "category": "COO / Операционный директор", "rating": 9, "salary": "150-250 тыс. руб. до вычета / Удаленно (5/2 МСК)", "status": "Отклик отправлен", "risk": "Уточнить долю фикса в вилке и формат договора (оказание услуг)", "next_touch": "2026-12-15", "source": "HH.ru"}, {"date": "2026-12-05", "date_ru": "5 дек", "company": "Domstroi", "role": "Project Manager, Руководитель проектов (Бизнес Партнер)", "url": "", "category": "Правая рука руководителя", "rating": 8, "salary": "150 тыс. руб. на старте + % (200-300 тыс. руб.) / Удаленно", "status": "Отклик отправлен", "risk": "Риск распыления между ролью COO, HR и ассистентом («почта/на связи после 5/2»); проверить прозрачность KPI/прибыли", "next_touch": "2026-12-08", "source": "Прямой контакт / TG"}, {"date": "2026-12-05", "date_ru": "5 дек", "company": "Skillbox", "role": "Старший CRM-маркетолог (EdTech)", "url": "https://careerspace.app/job/272895", "category": "COO / Операционный директор", "rating": 6, "salary": "179-229 тыс. руб. на руки / Удаленно (ТК РФ)", "status": "Отклонено (<8)", "risk": "Сильный EdTech, удаленка и достойная вилка, но линейно-тактическая роль руками в Mindbox (рассылки, доставляемость доменов)", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-12-05", "date_ru": "5 дек", "company": "Astra Agency", "role": "Руководитель отдела менеджеров проектов / Project team lead", "url": "https://geekjob.ru/vacancy/6b11328281ee4ee21600258b", "category": "Правая рука руководителя", "rating": 7, "salary": "130-170 тыс. руб. (фикс 70 тыс. руб. + %) / Удаленно (МСК +-1)", "status": "Отклонено (<8)", "risk": "Низкий фикс (70 тыс. руб. + % от оборота, вилка на нижней границе 150 тыс. руб.) и стоп-пометка «нерелевантный опыт - инфобиз, СММ»", "next_touch": "-", "source": "Telegram / geekjob"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Институт Анны Матари", "role": "Руководитель ОП (онлайн-Институт)", "url": "https://hh.ru/vacancy/139275927", "category": "COO / Операционный директор", "rating": 6, "salary": "150-300 тыс. руб. до вычета / Удаленно", "status": "Отклонено (<8)", "risk": "ТОП-15 GetCourse и диагностические продажи, но узкий профиль чистого РОПа", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "ИП Глебовская", "role": "Коммерческий директор (B2C, визы талантов США)", "url": "https://hh.ru/vacancy/134280328", "category": "COO / Операционный директор", "rating": 7, "salary": "от 600 тыс. руб. на руки / Удаленно", "status": "Отклонено (<8)", "risk": "Высокий чек и AI, но жесткое требование устного английского C1+ и рынка США", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Онлайн-школа Тетрика", "role": "Руководитель группы удержания", "url": "https://hh.ru/vacancy/140143294", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ) / Удаленно", "status": "Отклонено (<8)", "risk": "ТОП EdTech-бренд, но роль операционного лида КЦ/удержания от 10 чел. без вилки", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "МАГНИТ IT", "role": "Менеджер продукта (подписка Магнит+ Премиум)", "url": "https://hh.ru/vacancy/140129099", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ) / Удаленно или гибрид", "status": "Отклонено (<8)", "risk": "Крупный подписочный продукт, но нет вилки, возможна СБ и нужен опыт B2C PM в приложении", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "MillionAgents", "role": "Senior Product Marketing Manager", "url": "https://hh.ru/vacancy/139205532", "category": "COO / Операционный директор", "rating": 7, "salary": "от 250 тыс. руб. на руки / Удаленно", "status": "Отклонено (<8)", "risk": "Сильная IT-компания и вилка, но узкий фокус на B2B SaaS PMM от 5 лет", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "ООО Скулсмарт", "role": "Руководитель отдела продаж / РОП (EdTech B2C)", "url": "https://hh.ru/vacancy/139984131", "category": "COO / Операционный директор", "rating": 8, "salary": "от 150 тыс. руб. до вычета / Удаленно", "status": "В работе (подготовка)", "risk": "Уклон в чистый ОП (в той же компании роль Продюсера 9/10 интереснее)", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "ООО ЦБФЛ", "role": "Руководитель бизнеса CBFL / Head of Business", "url": "https://hh.ru/vacancy/140124073", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно или Н. Новгород", "status": "В работе (подготовка)", "risk": "Не указана вилка, специфика рынка БФЛ (оценить личный комфорт в нише)", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Умный Сервис", "role": "Head of Marketing (B2B SaaS, AI, GEO)", "url": "https://hh.ru/vacancy/139669165", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно", "status": "В работе (подготовка)", "risk": "Не указана вилка, требуется понимание длинного Enterprise B2B-цикла", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Beoma", "role": "CMO / Директор по маркетингу", "url": "https://hh.ru/vacancy/139300671", "category": "COO / Операционный директор", "rating": 9, "salary": "не указана / Удаленно", "status": "В работе (подготовка)", "risk": "Не указана вилка, товарный D2C-бренд (беременность и материнство)", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Онлайн-школа №1 (ТОП-10 EdTech)", "role": "Руководитель юнита доп. образования (ОГЭ/ЕГЭ и курсы)", "url": "https://hh.ru/vacancy/139293588", "category": "COO / Операционный директор", "rating": 10, "salary": "не указана (ТК РФ) / Удаленно", "status": "Отклик отправлен", "risk": "Не указана вилка (указали 250-300 тыс. руб.) и возможная проверка СБ при белом ТК РФ", "next_touch": "2026-12-08", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "ООО Престо (LetAI)", "role": "Руководитель продукта / Head of Product", "url": "https://hh.ru/vacancy/139140305", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Интересный AI B2C-продукт, но требует опыт мобильного приложения (iOS/Android) и английский B2+", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Агентство Н. Егоровой", "role": "Коммерческий директор (CCO)", "url": "https://hh.ru/vacancy/140140140", "category": "COO / Операционный директор", "rating": 7, "salary": "от 500 тыс. руб. на руки / Удаленно", "status": "Отклонено (<8)", "risk": "Высокая вилка и удаленка, но заказчик закрыт и жесткий порог 5+ лет CCO/CBDO", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Corestaff Partners", "role": "Head of Operations", "url": "https://hh.ru/vacancy/139697335", "category": "COO / Операционный директор", "rating": 7, "salary": "2 500-5 000$ до вычета / Удаленно", "status": "Отклонено (<8)", "risk": "Запуск GEO в международном e-commerce с КЦ/курьерами, но требует английский B2+ и опыт 2+ GEO", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Glasno", "role": "Операционный директор (COO) B2C", "url": "https://hh.ru/vacancy/139768254", "category": "COO / Операционный директор", "rating": 7, "salary": "от 200 тыс. руб. на руки / Удаленно + выезды в Казань", "status": "Отклонено (<8)", "risk": "Нужны выезды в Казань (1-2 раза/мес., 4-5 ч от Ижевска) и управление производством/SLA", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "MindBodyFace", "role": "Chief Product Officer (подписной EdTech)", "url": "https://hh.ru/vacancy/139417305", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Точный подписной EdTech, но требует SQL, 2+ года CPO в B2C-подписке и английский B2+", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "ООО 101 (OneSpot)", "role": "Операционный директор (COO)", "url": "https://hh.ru/vacancy/139508748", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (ТК РФ, ДМС) / Удаленно или коворкинг Москва", "status": "Отклонено (<8)", "risk": "Сильная компания/роль, но требует 5+ лет senior leadership с P&L в крупном AdTech/сервисе и нет вилки", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Sirius Future", "role": "Руководитель по росту продаж (EdTech)", "url": "https://hh.ru/vacancy/139842191", "category": "COO / Операционный директор", "rating": 8, "salary": "до 200 тыс. руб. до вычета / Удаленно", "status": "В работе (подготовка)", "risk": "Вилка до 200 тыс. руб. гросс (~174 тыс. руб. net, нижняя граница) и сильный уклон в управление продажами", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Event Mba (Братство Хартманна)", "role": "Операционный директор (COO) закрытого клуба", "url": "https://hh.ru/vacancy/140048157", "category": "COO / Операционный директор", "rating": 8, "salary": "200-250 тыс. руб. на руки / Удаленно", "status": "В работе (подготовка)", "risk": "Заявлен тяжелый график 6/1 по 10 ч/день (обсудить реальную нагрузку)", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "D AND D (KreoLeo)", "role": "Операционный директор (COO)", "url": "https://hh.ru/vacancy/139768166", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана (фикс + KPI) / Удаленно (CET)", "status": "В работе (подготовка)", "risk": "Не указана вилка, товарка/e-commerce (поставки/возвраты) с графиком под Варшаву (CET)", "next_touch": "2026-12-05", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Skypro College (Skyeng)", "role": "Руководитель образовательного центра", "url": "https://hh.ru/vacancy/139642729", "category": "Переходный этап в Ижевске", "rating": 9, "salary": "не указана (оклад + KPI) / Ижевск (офлайн 5/2)", "status": "Отклик отправлен", "risk": "Не указана вилка (сразу проверить порог от 150 тыс. руб.+), офлайн 5/2 в Ижевске", "next_touch": "2026-12-15", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "ООО Скулсмарт", "role": "Продюсер онлайн-курсов / образовательных проектов", "url": "https://hh.ru/vacancy/139994168", "category": "COO / Операционный директор", "rating": 9, "salary": "150-250 тыс. руб. до вычета / Удаленно", "status": "Отклик отправлен", "risk": "Проверить долю фикса в вилке и формат ГПХ ИП/СМЗ", "next_touch": "2026-12-15", "source": "HH.ru"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Crypto/Fintech проект (@yul_shuk)", "role": "Руководитель проектов / Operational Manager (COO)", "url": "", "category": "COO / Операционный директор", "rating": 9, "salary": "не указана / Удаленно", "status": "Отклик отправлен", "risk": "Не раскрыты название компании и вилка; на созвоне проверить легальность платежной модели", "next_touch": "2026-12-07", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Вакансия от @VolkTat_7941", "role": "Антикризисный управляющий / Директор по трансформации", "url": "", "category": "Правая рука руководителя", "rating": 8, "salary": "не указана / не указан", "status": "В работе (подготовка)", "risk": "Не указаны компания, отрасль, формат и вилка; требует консалтингового бэкграунда", "next_touch": "2026-12-04", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Yudaev School", "role": "CPO в EdTech-проект (школа дизайна)", "url": "", "category": "COO / Операционный директор", "rating": 9, "salary": "не указана / Удаленно", "status": "Отклик отправлен", "risk": "Вилка не указана, команда обновлена на 90% (риск турбулентности)", "next_touch": "2026-12-07", "source": "Прямой контакт / TG"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Usetech / Ай-Теко / МКБ / IBS / Детский мир / Самокат / ОТП / Русагро", "role": "Подборка системных, BI и бизнес-аналитиков (careerspace/15730)", "url": "https://t.me/careerspace/15730", "category": "Проектная работа", "rating": 3, "salary": "167-473 тыс. руб. / Удаленно и Москва", "status": "Отклонено (<8)", "risk": "Линейная системная и BI-аналитика (ClickHouse, SQL, кредитные риски) - не целевой управленческий профиль", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "trvl.code / Пельмень Хаус / ROCKSTONE / Разработка", "role": "SMM-рилсмейкер, инфлюенс, геймдев-PM и разработка (dnative_job100, Rabota_go, Relocats)", "url": "https://t.me/dnative_job100/1562", "category": "Проектная работа", "rating": 3, "salary": "50-100 тыс. руб. или 90-600 тыс. руб. / Удаленно", "status": "Отклонено (<8)", "risk": "Линейный SMM/монтаж Reels и менеджер блогеров (<150 тыс. руб. база), геймдев-PM за 100 тыс. руб., чистая разработка и QA", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Производство, ТЭК, девелопмент, коллекторы и СНГ-офлайн", "role": "Офлайн C-level, CFO, юристы и закупки (c_level_top, workfortop, toplevel_job)", "url": "https://t.me/c_level_top/4393", "category": "COO / Операционный директор", "rating": 4, "salary": "до 600 тыс. руб. / РФ и СНГ офлайн", "status": "Отклонено (<8)", "risk": "Обязательная релокация/офис (Москва, Воронеж, Иркутск, Ташкент, Алматы, Воскресенск), тяжелая промка/химия/нефтегаз, CFO/коллекторы и юристы", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "iGaming / Worldwide / Зарубежные роли", "role": "CEO/COO iGaming, CTO, зарубежные PM (toplevel_job, forproducts, forchiefs)", "url": "https://t.me/toplevel_job/22988", "category": "COO / Операционный директор", "rating": 4, "salary": "не указана / Удаленно и релокация", "status": "Отклонено (<8)", "risk": "5+ лет в iGaming (GGR/KYC), инженерный CTO по SDLC, а также жесткая геопривязка (США, Канада, Лондон, Монако, Африка, Бейрут)", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "МТС / Lamoda / Альфа-Банк / Cloud.ru / Дринкит", "role": "Московские гибридные PM/маркетинг роли и ИБ (moskovskayarabota, vacanciesbest)", "url": "https://t.me/moskovskayarabota/1776", "category": "COO / Операционный директор", "rating": 5, "salary": "150-460 тыс. руб. / Москва гибрид", "status": "Отклонено (<8)", "risk": "Гибрид/офис в Москве (МТС, Lamoda, Альфа-Банк, Cloud.ru, Дринкит), профильные ограничения по финтеху/облаку/CISO или архивная вакансия", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Berhasm / Prime Sport&SPA / Турбо-Тулс / Молочный дом / Мираторг", "role": "Отраслевые и региональные CMO / CCO (c_level_top, vacanciesbest)", "url": "https://t.me/vacanciesbest/19656", "category": "COO / Операционный директор", "rating": 5, "salary": "не указана / Москва, СПб, Пермь, Ростов-на-Дону", "status": "Отклонено (<8)", "risk": "Офлайн-локации (Москва, Пермь, Ростов-на-Дону) и узкие требования по fashion, фитнесу, электроинструменту или молочному FMCG", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Разработчик ПО «Честный знак»", "role": "Руководитель отдела продаж B2B", "url": "https://t.me/c_level_top/4392", "category": "COO / Операционный директор", "rating": 5, "salary": "150-200 тыс. руб. + % / Удаленно", "status": "Отклонено (<8)", "risk": "Роль активного «охотника» (холодные звонки, выезды на производства, 2-4 командировки в месяц) + 3+ года в продажах пром. оборудования", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "B2B-финтех (toplevel_job)", "role": "Операционный директор с ростом до CEO", "url": "https://t.me/toplevel_job/22990", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Москва", "status": "Отклонено (<8)", "risk": "Локация Москва без удаленки и обязательное понимание банковской среды", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Wollmer", "role": "Директор по маркетингу", "url": "https://facancy.ru/vacancies/direktor-po-marketingu-v-brend-bytovoi-tekhniki-wollmer", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / СПб офис", "status": "Отклонено (<8)", "risk": "Офис в Санкт-Петербурге 5/2 и обязательны кейсы D2C-бренда с оборотом от 200+ млн руб./год", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Kidix", "role": "Руководитель маркетинга / Head of Marketing", "url": "https://t.me/toplevel_job/22983", "category": "COO / Операционный директор", "rating": 6, "salary": "220-250 тыс. руб. + бонус / Москва офис", "status": "Отклонено (<8)", "risk": "Офис в Москве 5/2 на старте (далее гибрид), удаленка не предусмотрена", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Билайн", "role": "Директор по коммерческой эффективности и развитию продаж B2B", "url": "https://facancy.ru/vacancies/direktor-po-kommercheskoi-effektivnosti-i-razvitiiu-prodazh-b2b-v-bilain", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Москва гибрид", "status": "Отклонено (<8)", "risk": "Гибрид в Москве, требует 10+ лет Commercial Excellence в крупных филиальных компаниях и риск корпоративной СБ", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Osnova-tech", "role": "Коммерческий директор", "url": "https://facancy.ru/vacancies/kommercheskii-direktor-v-food-tech-kompaniiu-osnova-tech", "category": "COO / Операционный директор", "rating": 6, "salary": "от 350 000 руб. / Москва офис", "status": "Отклонено (<8)", "risk": "Офис в Москве 5/2 и обязателен опыт комдира/РОПа на пищевом производстве (планирование производства, ингредиенты)", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "МТС Юрент", "role": "Операционный директор", "url": "https://t.me/work_for_top/4858", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / не указан", "status": "Отклонено (<8)", "risk": "Нет удаленки и вилки, офлайн-операции кикшеринга и риск корпоративной СБ", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Сеть частных клиник (c_level_top)", "role": "Коммерческий директор", "url": "https://t.me/c_level_top/4398", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / не указан", "status": "Отклонено (<8)", "risk": "Обязателен опыт комдира именно сети клиник или крупного медцентра (ДМС/пациенты) и не указаны формат с вилкой", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Miractal", "role": "Technical Product Manager", "url": "https://t.me/productjobgo/1655", "category": "COO / Операционный директор", "rating": 6, "salary": "от 300 000 руб. net / Удаленно", "status": "Отклонено (<8)", "risk": "Требует от 3 лет Technical PM/System Analyst и глубокий техстек PSP-платежей (REST API, webhooks, 3-D Secure, PCI DSS)", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Анонимный заказчик (work_for_top)", "role": "Операционный директор (B2C tech)", "url": "https://t.me/work_for_top/4857", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / не указан", "status": "Отклонено (<8)", "risk": "В посте нет компании, отрасли, задач, вилки и подтвержденной удаленки (вероятный офис в Москве в группе активов)", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "Cloud Retail", "role": "Senior Solutions Implementation Manager", "url": "https://geekjob.ru/vacancy/6b105f1d98ab4aecaf08cc1d", "category": "COO / Операционный директор", "rating": 7, "salary": "270-430 тыс. руб. / Удаленно", "status": "Отклонено (<8)", "risk": "Требует 5+ лет B2B SaaS Solutions/Delivery, оценки API/WMS и свободный устный английский C1; карточка GeekJob недоступна по таймауту", "next_touch": "-", "source": "Telegram / geekjob"}, {"date": "2026-12-04", "date_ru": "4 дек", "company": "DEMIAND", "role": "Директор по маркетингу (CMO)", "url": "https://facancy.ru/vacancies/direktor-po-marketingu-v-kompaniiu-proizvoditel-innovatsionnykh-tovarov-demiand-2", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно", "status": "Отклик отправлен", "risk": "Не указана вилка, товарный бренд бытовой техники (нужна работа с медийными персонами)", "next_touch": "2026-12-07", "source": "Telegram / facancy"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Разные (moskovskayarabota / relocats / razoomjobs)", "role": "Разработка, ML/AI-инженеры, геймдев и линейный продакшн", "url": "https://t.me/Relocats/5655", "category": "Проектная работа", "rating": 2, "salary": "до 535 тыс. руб. / Удаленно и релокация", "status": "Отклонено (<8)", "risk": "Чистая разработка (Python/C#/Unity/ML-техлид), 2D-арт, дизайн и видеопроизводство", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Разные (careerspace / toplevel_job / cozy_hr / Rabota_go / edujobs)", "role": "Линейные продажи, маркетинг, юристы, взыскание, HRD, СДЭК, МИРЭА", "url": "https://t.me/careerspace/15727", "category": "COO / Операционный директор", "rating": 4, "salary": "70-403 тыс. руб. / Офлайн и удаленно", "status": "Отклонено (<8)", "risk": "Непрофильные функции (юристы, CFO, HRD, взыскание/коллекшн, преподавание, завхоз, HR-PM СДЭК), линейные продажи/SMM или вилка <150 тыс. руб.", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Разные (vacanciesbest / Золотое Яблоко / РНКО / рестораны)", "role": "Офисные и отраслевые топ-роли Москва/СПб/регионы", "url": "https://t.me/vacanciesbest/19646", "category": "COO / Операционный директор", "rating": 4, "salary": "до 600 тыс. руб. / Офлайн РФ и СНГ", "status": "Отклонено (<8)", "risk": "Офис/гибрид в Москве, СПб, Волгограде, Симферополе, Алматы, тяжелая промка (Технорос), банки/РНКО, фарма, ритейл и общепит", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Payward / Linear / Volna / Mircom", "role": "Зарубежные и PM/BA роли (forproducts, forproducer)", "url": "https://t.me/forproducer/2080", "category": "Проектная работа", "rating": 5, "salary": "не указана / EU-NA, Канада, РФ", "status": "Отклонено (<8)", "risk": "Ограничения географии (Linear строго EU/NA, Mircom онсайт Торонто) либо узкий BA/заказная разработка", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Крупная оптово-логистическая компания (Минск)", "role": "Операционный директор", "url": "https://t.me/work_for_top/4854", "category": "COO / Операционный директор", "rating": 5, "salary": "~411 тыс. руб. (15 000 BYN) / Минск", "status": "Отклонено (<8)", "risk": "Обязателен опыт в компаниях от 500 чел., управление от 50 чел. в опте/логистике и работа в Минске", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "BAND", "role": "Продюсер литературных и образовательных проектов", "url": "https://hh.ru/vacancy/140064676", "category": "Проектная работа", "rating": 5, "salary": "70-100 тыс. руб. / Удаленно", "status": "Отклонено (<8)", "risk": "Зарплата 70-100 тыс. руб. (ниже порога 150 тыс. руб.) и обязательное знание современного литрынка", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Payward (Kraken)", "role": "Senior Product Manager - Quantitative Growth", "url": "https://t.me/forproducts/10961", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Сложный quantitative-профиль в глобальной криптобирже, не подтверждена доступность для РФ и нужен устный C1+", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "AI Talent Hub ИТМО", "role": "Координатор программ ДПО", "url": "https://t.me/cozy_hr/1318", "category": "Проектная работа", "rating": 6, "salary": "не указана / не указан", "status": "Отклонено (<8)", "risk": "Линейная роль координатора потоков (от 1 года опыта, расписания/доступы), не подтверждены вилка >=150 тыс. руб. и удаленка", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Анонимный заказчик (toplevel_job)", "role": "Антикризисный управляющий / Директор по трансформации", "url": "https://t.me/toplevel_job/22970", "category": "Правая рука руководителя", "rating": 6, "salary": "не указана / не указан", "status": "Отклонено (<8)", "risk": "Нет локации, вилки и отрасли; обязателен опыт в консалтинговой компании и от 3 лет трансформации", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "МегаФон", "role": "Директор по развитию продаж сегмента SOHO", "url": "https://facancy.ru/vacancies/direktor-po-razvitiiu-prodazh-segmenta-soho-v-megafon", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Москва", "status": "Отклонено (<8)", "risk": "Локация Москва (удаленка не подтверждена), телеком-профиль без вилки", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Denkirs", "role": "Директор по продажам", "url": "https://careerspace.app/job/272726", "category": "COO / Операционный директор", "rating": 6, "salary": "400-600 тыс. руб. / Москва", "status": "Отклонено (<8)", "risk": "Москва без указания удаленки + дилерские/DIY-продажи светового оборудования с командой от 20 чел.", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "АТОЛ", "role": "Руководитель отдела продаж", "url": "https://careerspace.app/job/273088", "category": "COO / Операционный директор", "rating": 6, "salary": "205-273 тыс. руб. / Москва офис", "status": "Отклонено (<8)", "risk": "Строго офис в Москве (м. Алексеевская) и узкий B2B-сейлз профиль от 7 лет", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Nexpanse", "role": "Growth / Creative Producer / UA для B2C-подписок (4 роли)", "url": "https://t.me/moskovskayarabota/1772", "category": "COO / Операционный директор", "rating": 6, "salary": "от 245 тыс. руб. (3 500-6 000$) / Удаленно", "status": "Отклонено (<8)", "risk": "Требует свежий опыт web-to-web B2C-подписок на рынке США/Европы с MRR от 100k$ или бюджетом Meta/Google от 20k$", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "HeadHunter", "role": "Руководитель продуктового маркетинга B2B", "url": "https://hh.ru/vacancy/139313960", "category": "COO / Операционный директор", "rating": 6, "salary": "до 400 000 руб. / Москва гибрид", "status": "Отклонено (<8)", "risk": "Вопреки анонсу в ТГ, на hh.ru указан гибрид в центре Москвы и опыт бюджетов в сотни млн руб.", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Северсталь", "role": "Руководитель ИТ-проектов", "url": "https://careerspace.app/job/272571", "category": "COO / Операционный директор", "rating": 6, "salary": "284-375 тыс. руб. на руки / Удаленно", "status": "Отклонено (<8)", "risk": "Тяжелая промышленность (стоп-ниша), требует опыт внедрения 1С/SAP и риск корпоративной СБ", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "ELMA", "role": "Исполнительный директор интегратора", "url": "https://t.me/c_level_top/4384", "category": "Переходный этап в Ижевске", "rating": 6, "salary": "не указана / Ижевск (офис/гибрид)", "status": "Отклонено (<8)", "risk": "Обязателен опыт в IT-интеграторе/консалтинге (enterprise ERP/CRM) от 50 млн руб. и управление от 90 чел.", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Точка Банк", "role": "Продакт-менеджер", "url": "https://hr.tochka.com/vacancies/catalog/manager-producta/", "category": "COO / Операционный директор", "rating": 7, "salary": "до 590 000 руб. / Удаленно", "status": "Отклик отправлен", "risk": "Жесткий порог от 5 лет в финтехе (заход через кастомное резюме + хук)", "next_touch": "2026-12-08", "source": "Telegram / прямые сайты"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Точка Банк", "role": "Старший бренд-менеджер", "url": "https://hr.tochka.com/vacancies/catalog/starshijj-brend-menedzher/", "category": "COO / Операционный директор", "rating": 7, "salary": "от 300 000 руб. / Удаленно", "status": "Отклонено (<8)", "risk": "Требует от 6 лет именно в бренд-маркетинге, Brand Lift и охватных имиджевых кампаниях", "next_touch": "-", "source": "Telegram / прямые сайты"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Агентство (Word of Mouth / Influence)", "role": "Client Service & Project Director", "url": "https://t.me/workfortop/9702", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно (весь мир)", "status": "Отклик отправлен", "risk": "Не указана вилка, возможны переработки на старте (контакт @maria_khopriachkova)", "next_touch": "2026-12-07", "source": "Telegram"}, {"date": "2026-12-03", "date_ru": "3 дек", "company": "Yudaev.School", "role": "CPO в онлайн-школу дизайна", "url": "https://facancy.ru/vacancies/cpo-v-onlain-shkolu-dizaina-yudaev-school-1", "category": "COO / Операционный директор", "rating": 9, "salary": "не указана / Удаленно", "status": "В работе (подготовка)", "risk": "Не указана вилка, команда обновлена на 90% и требуется оцифровка LMS с нуля", "next_touch": "2026-12-04", "source": "Telegram / facancy"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Сбер / Яндекс / Ozon / Т-Банк / МТС / AGIMA", "role": "Подборки разработки, ML, дизайна, аналитики и PM (hcareers_jobs)", "url": "https://t.me/hcareers_jobs/2692", "category": "COO / Операционный директор", "rating": 3, "salary": "не указана / Москва (в основном офис)", "status": "Отклонено (<8)", "risk": "Разработка (Python/Java/1C/DevOps/ML), дизайн, аналитика и московские линейные PM", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Русские ягоды / МИГ / Стендап-клуб / БеспринцЫпные чтения / Фонд Игра (HoC)", "role": "Линейный контент, SMM, таргет, копирайт", "url": "https://t.me/vdhl_good/34073", "category": "Проектная работа", "rating": 3, "salary": "до 120 000 руб. или не указана / Удаленно, part-time", "status": "Отклонено (<8)", "risk": "Линейное исполнение (SMM, таргет, копирайтинг, сценарист) и вилки ниже 150 тыс. руб.", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Черкизово / МегаФон / Бродвей Москва / New Star / Винзавод", "role": "Офисные и линейные роли (Москва)", "url": "https://t.me/careerspace/15718", "category": "COO / Операционный директор", "rating": 4, "salary": "от 80 до 227 тыс. руб. / Москва офис", "status": "Отклонено (<8)", "risk": "Офис в Москве (5/2) и линейные роли (PR, SMM, digital-маркетолог, аналитик продаж)", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Крупный банк (Ташкент) / Takealot", "role": "CPO банковской розницы / PM Retail Media", "url": "https://t.me/vacanciesbest/19638", "category": "COO / Операционный директор", "rating": 4, "salary": "1,5-2 млн руб. / Офлайн Ташкент или Кейптаун", "status": "Отклонено (<8)", "risk": "Обязательное проживание в Ташкенте или гибрид в ЮАР + жесткий банковский/retail-media профиль", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Международный спортивный проект", "role": "PR & Marketing Manager (freelance)", "url": "https://t.me/productjobgo/1653", "category": "Проектная работа", "rating": 5, "salary": "не указана / Удаленно (фриланс)", "status": "Отклонено (<8)", "risk": "Тактический PR в СМИ для MMA/спорта без вилки, стратегия остается у команды", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Финуслуги (Мосбиржа)", "role": "Продюсер инвестиционных спецпроектов", "url": "https://t.me/normrabota/9516", "category": "Проектная работа", "rating": 5, "salary": "не указана / Москва офис", "status": "Отклонено (<8)", "risk": "Строго офис в Москве, без вилки, фокус на инфлюенс-маркетинг и шоу", "next_touch": "-", "source": "Telegram"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Авито (бэк-офис)", "role": "T&D партнер направлений продукта и дизайна", "url": "https://hh.ru/vacancy/139875824", "category": "COO / Операционный директор", "rating": 5, "salary": "не указана / Москва гибрид", "status": "Отклонено (<8)", "risk": "Гибрид в Москве, узкий HR/T&D-профиль (от 3 лет в обучении и Talent Review)", "next_touch": "-", "source": "HH.ru"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Апгрейд Дельта", "role": "Middle / Senior Project Manager", "url": "https://geekjob.ru/vacancy/6b0d71c658113dad100a0c5d", "category": "Проектная работа", "rating": 6, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Линейный агентский PM (креатив/FMCG), карточка GeekJob недоступна по таймауту", "next_touch": "-", "source": "Telegram / geekjob"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Циан", "role": "Product Manager (billing)", "url": "https://facancy.ru/vacancies/product-manager-billing-v-servis-dlia-poiska-nedvizhimosti-tsian", "category": "COO / Операционный директор", "rating": 6, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Узкая специализация на биллинге, API, фискализации и платежной архитектуре", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Благотворительный фонд «Игра»", "role": "Директор по фандрайзингу", "url": "https://facancy.ru/vacancies/direktor-po-fandraizingu-v-blagotvoritelnyi-fond-igra-1", "category": "COO / Операционный директор", "rating": 7, "salary": "200 000 руб. на руки / Удаленно или Москва", "status": "Отклонено (<8)", "risk": "НКО (нецелевая ниша по канве), требует портфолио массовых фандрайзинговых сборов и посевов", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Циан", "role": "Middle+ Product Manager (Коммерческая недвижимость)", "url": "https://facancy.ru/vacancies/middle-product-manager-kommercheskaia-nedvizhimost-v-servis-dlia-poiska-nedvizhimosti-tsian", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Требует 4+ лет B2C PM на большой аудитории (A/B, байеры); в Циан уже взята более сильная роль Unit Product Lead", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "Авиасейлс", "role": "Product Manager (Hotels)", "url": "https://facancy.ru/vacancies/product-manager-hotels-v-aviaseils", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана (в USD) / Удаленно", "status": "Отклонено (<8)", "risk": "Нужен опыт B2C-продакта в выдаче/фильтрах/API-интеграциях отелей; вилка не указана, карточка от 13.11", "next_touch": "-", "source": "Telegram / facancy"}, {"date": "2026-12-01", "date_ru": "1 дек", "company": "ggsel", "role": "Senior Product Manager (Monetization)", "url": "https://jobs.friend.work/ggsel/132579", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Удаленно", "status": "Отклонено (<8)", "risk": "Требует 3+ лет в рекламных платформах/ранжировании маркетплейса с DS и кейс uplift GM на контрольных группах", "next_touch": "-", "source": "Telegram / прямые сайты"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "АКРОН СКРАП Металл / Ростех / Geely", "role": "Индустриальные и HR-роли (vacanciesbest)", "url": "https://t.me/vacanciesbest/19634", "category": "COO / Операционный директор", "rating": 3, "salary": "не указана / Офлайн РФ", "status": "Отклонено (<8)", "risk": "Тяжелая промышленность, автобизнес, непрофильные HR/финансы", "next_touch": "-", "source": "Telegram"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Промсвязьбанк / Мосбиржа / Альфа / MIXIT / Подружка", "role": "Пакет PM-ролей (careerspace/15717)", "url": "https://t.me/careerspace/15717", "category": "COO / Операционный директор", "rating": 5, "salary": "246-418 тыс. руб. / не указано", "status": "Отклонено (<8)", "risk": "Нет пометки об удаленке, банковские СБ/офисный формат", "next_touch": "-", "source": "Telegram"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Библиотека Некрасова", "role": "Начальник отдела по связям с общественностью", "url": "https://t.me/vdhl_good/34070", "category": "COO / Операционный директор", "rating": 5, "salary": "от 160 000 руб. на руки / Москва офис", "status": "Отклонено (<8)", "risk": "Строго офис в Москве 5/2 и узкий PR-профиль", "next_touch": "-", "source": "Telegram"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Фонд «Обнажённые сердца»", "role": "Менеджер образовательных программ", "url": "https://t.me/cozy_hr/1311", "category": "Проектная работа", "rating": 6, "salary": "не указана / Москва (4/1 офис)", "status": "Отклонено (<8)", "risk": "Офис в Москве 4 дня в неделю, НКО без указания вилки", "next_touch": "-", "source": "Telegram"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Drivee", "role": "Head of Product", "url": "https://h.careers/job/d0884694-2fed-4d79-bb8d-0c8da5325acc", "category": "COO / Операционный директор", "rating": 7, "salary": "не указана / Москва", "status": "Отклонено (<8)", "risk": "Офис/гибрид в Москве без указания удаленки", "next_touch": "-", "source": "h.careers"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Hoff", "role": "Руководитель офиса стратегических проектов", "url": "https://careerspace.app/job/272690", "category": "COO / Операционный директор", "rating": 7, "salary": "до 375 000 руб. на руки / не указано", "status": "Отклонено (<8)", "risk": "Не подтверждена удаленка (вероятно Москва офис/гибрид)", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "ПРОФИ", "role": "Старший менеджер продукта в команду «Под ключ»", "url": "https://careerspace.app/job/272746", "category": "COO / Операционный директор", "rating": 7, "salary": "до 484 000 руб. на руки / не указано", "status": "Отклонено (<8)", "risk": "Не подтверждена удаленка (вероятно Москва офис/гибрид)", "next_touch": "-", "source": "Telegram / careerspace"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "getmatch", "role": "Менеджер продукта B2B-платформы ИИ", "url": "https://careerspace.app/job/272950", "category": "COO / Операционный директор", "rating": 8, "salary": "от 219 000 руб. на руки / Удаленно", "status": "В работе (подготовка)", "risk": "В дайджесте только заголовок и вилка, нужно открыть полные требования", "next_touch": "2026-12-01", "source": "Telegram / careerspace"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Циан", "role": "Unit Product Lead (Рекламная платформа)", "url": "https://t.me/vacanciesbest/19636", "category": "COO / Операционный директор", "rating": 8, "salary": "не указана / Удаленно", "status": "В работе (подготовка)", "risk": "Не указана вилка, возможная проверка СБ при ТК РФ", "next_touch": "2026-12-01", "source": "Telegram"}, {"date": "2026-11-30", "date_ru": "30 ноя", "company": "Travelpayouts (Авиасейлс)", "role": "Head of Business Development", "url": "https://t.me/vacanciesbest/19635", "category": "COO / Операционный директор", "rating": 9, "salary": "не указана / Удаленно", "status": "В работе (подготовка)", "risk": "Не указана вилка, возможен устный английский C1 с зарубежными брендами", "next_touch": "2026-12-01", "source": "Telegram"}], "channels": [{"handle": "@vacanciesbest", "url": "https://t.me/vacanciesbest", "focus": "Топ-менеджмент, коммерция, продукт", "state": "active", "state_label": "Активен", "posts": "9", "rel_8": 6, "verdict": "Оставить: главный рабочий источник (11.12 - Москва офлайн/банки/фарма, но стабильно дает топы)"}, {"handle": "@careerspace", "url": "https://t.me/careerspace", "focus": "Продукт, аналитика, менеджмент", "state": "active", "state_label": "Активен", "posts": "6", "rel_8": 1, "verdict": "Оставить: 11.12 дал Askona 7/10 (273-394 тыс. руб.)"}, {"handle": "@forproducts", "url": "https://t.me/forproducts", "focus": "Продукт / CPO", "state": "active", "state_label": "Активен", "posts": "9", "rel_8": 0, "verdict": "Оставить: 11.12 дал CPO Онмун (удаленно, 7/10) и SDG"}, {"handle": "@workfortop", "url": "https://t.me/workfortop", "focus": "Руководители, продукт, коммерция", "state": "active", "state_label": "Активен", "posts": "9", "rel_8": 1, "verdict": "Оставить (мониторить): 2 дня подряд офлайн/производство/закупки - проверить 14.12"}, {"handle": "@edujobs", "url": "https://t.me/edujobs", "focus": "EdTech, онлайн-образование", "state": "active", "state_label": "Активен", "posts": "17", "rel_8": 0, "verdict": "Оставить: профильный EdTech (11.12 - 17 постов, вкл. Cantor Education, Бизнес-инженерия, Standard Data, но вилки <200 тыс. руб. или офис)"}, {"handle": "@product_manager_vakansii", "url": "https://t.me/product_manager_vakansii", "focus": "Product Manager вакансии", "state": "active", "state_label": "Активен", "posts": "3", "rel_8": 0, "verdict": "Оставить: стабильно дает удаленные продуктовые роли (11.12 - Growth PM AI 7/10, ZT 7/10, Fundraise Up)"}, {"handle": "@workingincrypto", "url": "https://t.me/workingincrypto", "focus": "Web3, Crypto, Fintech (COO/PM/Marketing)", "state": "active", "state_label": "Активен", "posts": "0", "rel_8": 1, "verdict": "Оставить (мониторить): дал 9/10 Crypto COO, но 2 проверки без постов"}, {"handle": "@marketing_jobs", "url": "https://t.me/marketing_jobs", "focus": "Маркетинг, продюсеры, digital", "state": "deleted", "state_label": "Исключен", "posts": "0", "rel_8": 0, "verdict": "Удален 13.12.2026: 4 проверки подряд линейный офлайн/SEO и тишина"}, {"handle": "@remote_global", "url": "https://t.me/remote_global", "focus": "Удаленные IT/AI/Leadership роли", "state": "deleted", "state_label": "Исключен", "posts": "1", "rel_8": 0, "verdict": "Удален 13.12.2026: 4 проверки подряд узкий финтех-фрод/тишина (13.12 - Fraud Specialist)"}, {"handle": "@budujobs", "url": "https://t.me/budujobs", "focus": "IT, digital, маркетинг, продукт", "state": "deleted", "state_label": "Исключен", "posts": "0", "rel_8": 0, "verdict": "Удален 13.12.2026: 3 проверки подряд 0 постов, мертвый канал"}, {"handle": "@hireproproduct", "url": "https://t.me/hireproproduct", "focus": "Product / Project (Middle/Senior)", "state": "deleted", "state_label": "Исключен", "posts": "0", "rel_8": 0, "verdict": "Удален 13.12.2026: 4 дня тишина и реклама, 0 вакансий"}, {"handle": "@choicy_work", "url": "https://t.me/choicy_work", "focus": "Удаленные IT/Product/C-level", "state": "testing", "state_label": "На проверке", "posts": "-", "rel_8": 0, "verdict": "Добавлен 13.12.2026: живой пул (последний пост 11.12), проверить 15-16.12"}, {"handle": "@hcareers_jobs", "url": "https://t.me/hcareers_jobs", "focus": "Каталог Эйч (Product/Management)", "state": "testing", "state_label": "На проверке", "posts": "-", "rel_8": 0, "verdict": "Добавлен 13.12.2026: живой пул (последний пост 11.12), проверить 15-16.12"}, {"handle": "@productjobgo", "url": "https://t.me/productjobgo", "focus": "Product Management вакансии", "state": "testing", "state_label": "На проверке", "posts": "-", "rel_8": 0, "verdict": "Добавлен 13.12.2026: живой пул (последний пост 12.12), проверить 15-16.12"}, {"handle": "@careerwithh", "url": "https://t.me/careerwithh", "focus": "Вакансии и подборки Эйч", "state": "testing", "state_label": "На проверке", "posts": "-", "rel_8": 0, "verdict": "Добавлен 13.12.2026: живой пул (последний пост 12.12), проверить 15-16.12"}, {"handle": "@work_for_top", "url": "https://t.me/work_for_top", "focus": "C-level, директора, топы", "state": "deleted", "state_label": "Исключен", "posts": "7", "rel_8": 0, "verdict": "Удален 11.12.2026: 4 проверки подряд 100% офлайн, промка, фарма, ЗПИФ, HoReCa, реклама"}, {"handle": "@jobstobefound", "url": "https://t.me/jobstobefound", "focus": "Product / CPO дайджесты", "state": "deleted", "state_label": "Исключен", "posts": "0", "rel_8": 0, "verdict": "Удален 11.12.2026: 4 проверки подряд (07-11.12) 0 постов"}, {"handle": "@digital_hr", "url": "https://t.me/digital_hr", "focus": "Руководители маркетинга, PR, digital", "state": "deleted", "state_label": "Исключен", "posts": "0", "rel_8": 0, "verdict": "Удален 11.12.2026: 0 постов на 3 из 4 проверок, единственный пост - фитнес-PR"}, {"handle": "@remote_jobs_ru", "url": "https://t.me/remote_jobs_ru", "focus": "Удаленная работа (РФ)", "state": "deleted", "state_label": "Исключен", "posts": "2", "rel_8": 0, "verdict": "Удален 11.12.2026: чистая разработка (Java/AWS, Python/Rust) и тишина"}, {"handle": "@careers_crypto", "url": "https://t.me/careers_crypto", "focus": "Web3, Crypto, Fintech", "state": "deleted", "state_label": "Исключен", "posts": "1", "rel_8": 0, "verdict": "Удален 11.12.2026: 2 дня 0 постов, единственный пост - Junior СПб офис"}, {"handle": "@c_level_top", "url": "https://t.me/c_level_top", "focus": "C-level, COO, коммерция", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 09.12.2026: 100% офлайн, фарма, нефтегаз, стройка"}, {"handle": "@forproducer", "url": "https://t.me/forproducer", "focus": "Продюсеры, EdTech, медиа, AI", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 09.12.2026: 0 постов 48+ часов"}, {"handle": "@moskovskayarabota", "url": "https://t.me/moskovskayarabota", "focus": "Удаленка, IT/маркетинг подборки", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 07.12.2026: Москва гибрид/офис и линейные роли"}, {"handle": "@toplevel_job", "url": "https://t.me/toplevel_job", "focus": "Топ-менеджмент, директора", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 07.12.2026: промка, заводы, офлайн, юристы"}, {"handle": "@forchiefs", "url": "https://t.me/forchiefs", "focus": "Global C-level, VP, Growth", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 07.12.2026: 0 релевантных ролей"}, {"handle": "@product_jobs", "url": "https://t.me/product_jobs", "focus": "Product / Project менеджмент", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 05.12.2026: 0 постов"}, {"handle": "@productvacancy", "url": "https://t.me/productvacancy", "focus": "Product Manager, Growth, AI", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 05.12.2026: 0 постов"}, {"handle": "@Rabota_go", "url": "https://t.me/Rabota_go", "focus": "Маркетинг, продажи, удаленка", "state": "deleted", "state_label": "Исключен", "posts": "-", "rel_8": 0, "verdict": "Удален 05.12.2026: линейные роли <150 тыс. руб."}], "skill_patterns": [{"skill": "Свободный устный английский (с B2 до C1)", "type": "Навык", "effort": "1-1,5 мес.", "impact": "Открывает международную удаленку 3 000-6 000$+", "regex": "английск|english|устн.*c1|b2\\+|linkedin.*англ|глобальн", "action": "30 мин/день разговорной практики + 2 пробных интервью на английском"}, {"skill": "Продуктовая A/B-аналитика и эксперименты (MDE, p-value)", "type": "Навык", "effort": "1-2 недели", "impact": "Снимает частый HR-фильтр в IT-продуктах 250-450 тыс. руб.", "regex": "a/b|эксперимент|контрольных групп|инкремент|amplitude|sql|статистик", "action": "Разобрать калькулятор статзначимости и упаковать прошлые тесты на языке экспериментов"}, {"skill": "Упаковка опыта под B2B SaaS и подписки (MRR, Churn, NRR)", "type": "Позиционирование", "effort": "3-5 дней", "impact": "Расширяет вход в B2B IT-сервисы и подписочные компании", "regex": "saas|martech|подпис|mrr|retention|удержан|b2b", "action": "Перевести кейсы подписок, партнерки и агентства на метрики LTV / Churn / NRR"}, {"skill": "Мобильные приложения и API на уровне продакта", "type": "Навык", "effort": "2-3 недели", "impact": "Позволяет уверенно заходить в роли Product Lead в IT-сервисах", "regex": "мобильн|ios|android|api|интеграц|техстек|архитектур|web2app", "action": "Разобрать базовые метрики приложений и постановку задач на интеграции по API"}, {"skill": "Подготовка к проверке СБ при белом ТК РФ", "type": "Фильтр стратегии", "effort": "Сразу", "impact": "Снижает риск срыва на финальном этапе; повышает приоритет ГПХ", "regex": "проверк.*сб|риск.*сб|возможн.*сб|сб при тк|делов.*репутац", "action": "Держать фокус на ГПХ/контрактах и иметь спокойный ответ из 2 фраз на прямой вопрос"}, {"skill": "Снятие страха «перерос роль» на средних позициях", "type": "Коммуникация", "effort": "Сразу в хуке", "impact": "Повышает конверсию в скрининг на роли 200-300 тыс. руб.", "regex": "middle|тимлид|перерос|оверквалиф|грейд", "action": "В первом сообщении явно обозначать интерес к сильной команде и росту внутри продукта"}], "ticktick": {"columns": ["Входящие", "Отклики", "Приглашения и ТЗ", "Офферы", "Поработали бля", "Настройки"], "tasks": [{"id": "6b1d2a718f08c8ec3dc5c6e6", "title": "Онлайн-школа Фоксфорд — Продуктовый менеджер (Growth/EdTech) [9/10]", "column": "Отклики", "priority": 5, "url": "https://hirify.me/jobs/1596814-growth-product-manager-edtech", "rating": 9, "tags": ["edtech"], "due": "2026-12-15", "created": "2026-12-12"}, {"id": "6b1d2a718f081deabcef688f", "title": "Matrius — Product Owner в онлайн-школу [9/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/vacancy/140207591", "rating": 9, "tags": ["edtech"], "due": "2026-12-15", "created": "2026-12-12"}, {"id": "6b1d2a718f08e60fe111be89", "title": "ООО Скулсмарт — Продюсер онлайн-курсов [9/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/vacancy/139994168", "rating": 9, "tags": ["edtech"], "due": "2026-12-15", "created": "2026-12-12"}, {"id": "6b1d2a718f081deabcef6890", "title": "Skypro College (Skyeng) — Руководитель центра (Ижевск) [9/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/vacancy/139642729", "rating": 9, "tags": ["izhevsk", "edtech"], "due": "2026-12-15", "created": "2026-12-12"}, {"id": "6b1d2a718f08e60fe111be8c", "title": "ИП Межова Т.В. — COO (Performance агентство) [9/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/vacancy/140185154", "rating": 9, "tags": ["agency-ops"], "due": "2026-12-15", "created": "2026-12-12"}, {"id": "6b1d2a718f08b5fc76649bd2", "title": "FinTech NDA — Заместитель COO [8/10]", "column": "Отклики", "priority": 3, "url": "https://hirify.me/jobs/1596773-zamestitel-operacionnogo-direktora-fintech", "rating": 8, "tags": ["fintech-crypto"], "due": "2026-12-15", "created": "2026-12-12"}, {"id": "6b1d2a708f08b5fc76649bbd", "title": "Международный CareerTech (@ishashkina) — Head of Growth & Monetization [8/10]", "column": "Приглашения и ТЗ", "priority": 3, "url": "https://hirify.me/jobs/1427699-coo-edtech", "rating": 8, "tags": ["edtech"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a708f08e60fe111be65", "title": "Онлайн-школа №1 — Руководитель юнита ОГЭ/ЕГЭ [10/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/vacancy/139293588", "rating": 10, "tags": ["edtech"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a708f08049274e1cd2c", "title": "SARKISIAN — Исполнительный директор онлайн-школы [10/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/search/vacancy?text=SARKISIAN+%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9+%D0%B4%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BE%D1%80", "rating": 10, "tags": ["edtech"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a708f08049274e1cd2d", "title": "Crypto/Fintech проект (@yul_shuk) — Operational Manager (COO) [9/10]", "column": "Отклики", "priority": 5, "url": "https://t.me/workingincrypto/2663", "rating": 9, "tags": ["fintech-crypto"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08b5fc76649bc1", "title": "AI-инфлы (США) — Руководитель отдела продакшена [9/10]", "column": "Отклики", "priority": 5, "url": "https://hh.ru/search/vacancy?text=%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C+%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D0%B0+%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%BA%D1%88%D0%B5%D0%BD%D0%B0+AI+%D0%B0%D0%B2%D0%B0%D1%82%D0%B0%D1%80%D1%8B", "rating": 9, "tags": ["ai"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08c8ec3dc5c6d2", "title": "Морозилка Скул — Руководитель направления репетиторов [9/10]", "column": "Отклики", "priority": 5, "url": "https://hirify.me/jobs/1417108-rukovoditel-napravleniia-repetitorov-v-onlain-skolu-morozilka", "rating": 9, "tags": ["edtech"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08b5fc76649bc2", "title": "Циан — Зам. комдира по B2B-маркетингу [8/10]", "column": "Отклики", "priority": 3, "url": "https://www.cian.ru/career/vacancies/6471/", "rating": 8, "tags": ["b2b-saas"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08c8ec3dc5c6d3", "title": "РА Натальи Егоровой (клиент CCO) — Коммерческий директор [8/10]", "column": "Отклики", "priority": 3, "url": "", "rating": 8, "tags": ["agency-ops"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08e60fe111be71", "title": "DEMIAND — Директор по маркетингу (CMO) [8/10]", "column": "Отклики", "priority": 3, "url": "https://facancy.ru/vacancies/direktor-po-marketingu-v-kompaniiu-proizvoditel-innovatsionnykh-tovarov-demiand-2", "rating": 8, "tags": ["ecom"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08e60fe111be72", "title": "Агентство WoM (@maria_khopriachkova) — Client Service & Project Director [8/10]", "column": "Отклики", "priority": 3, "url": "https://t.me/workfortop/9702", "rating": 8, "tags": ["agency-ops"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08c8ec3dc5c6d5", "title": "Domstroi — Project Manager / Бизнес-партнер [8/10]", "column": "Отклики", "priority": 3, "url": "https://clck.ru/3XaqFp", "rating": 8, "tags": ["agency-ops"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08b5fc76649bc8", "title": "Дмитрий Коробов — Операционный / исполнительный директор [8/10]", "column": "Отклики", "priority": 3, "url": "https://hh.ru/search/vacancy?text=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9+%D0%9A%D0%BE%D1%80%D0%BE%D0%B1%D0%BE%D0%B2+%D0%9E%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9+%D0%B4%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BE%D1%80", "rating": 8, "tags": ["agency-ops"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08e60fe111be73", "title": "AnyClass — Руководитель онлайн-школы [7/10]", "column": "Отклики", "priority": 1, "url": "https://hh.ru/vacancy/140207685", "rating": 7, "tags": ["edtech"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08c8ec3dc5c6df", "title": "SportZania — Директор по развитию B2B [7/10]", "column": "Отклики", "priority": 1, "url": "https://hh.ru/search/vacancy?text=SportZania+%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BE%D1%80+%D0%BF%D0%BE+%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8E", "rating": 7, "tags": ["edtech"], "due": "2026-12-14", "created": "2026-12-12"}, {"id": "6b1d2a718f08049274e1cd52", "title": "СНТклуб — Коммерческий директор (CCO) [8/10]", "column": "Отклики", "priority": 3, "url": "https://h.careers/job/c71aa89a-6223-479f-8954-3e40c57bac89", "rating": 8, "tags": ["b2b-saas"], "due": "2026-12-13", "created": "2026-12-12"}, {"id": "6b1d2a718f08049274e1cd53", "title": "ШЕФМАРКЕТ — Директор по маркетингу (CMO) [8/10]", "column": "Отклики", "priority": 3, "url": "https://facancy.ru/vacancies/direktor-po-marketingu-v-foodtech-kompaniiu-shef-market-6", "rating": 8, "tags": ["ecom"], "due": "2026-12-13", "created": "2026-12-12"}, {"id": "6b1d2ba18f08b5fc7664b8f1", "title": "Employ City — AI Product Manager [8/10]", "column": "Отклики", "priority": 3, "url": "https://hirify.me/jobs/1590898-ai-product-manager-llm", "rating": 8, "tags": ["ai"], "due": "2026-12-13", "created": "2026-12-12"}, {"id": "6ac67f3e5bd88cbb83fdb054", "title": "Написать друзьям и знакомым о поиске норм работы на 80-120тр", "column": "Входящие", "priority": 5, "url": "", "rating": null, "tags": [], "due": "2026-10-07", "created": "2026-10-07"}, {"id": "6aba72475bd88cbb83fda956", "title": "Помочь с Саше с трудоустройством", "column": "Входящие", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-09-28"}, {"id": "6ac67f435bd88cbb83fdb057", "title": "Список", "column": "Входящие", "priority": 0, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-10-07"}, {"id": "6ac67f515bd88cbb83fdb074", "title": "Сообщение", "column": "Входящие", "priority": 0, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-10-07"}, {"id": "6ad65e8e5bd88cbb83fdb825", "title": "Сходить на подработку в Zolla, Подружки, итд", "column": "Отклики", "priority": 0, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-10-19"}, {"id": "6aea38368f083c2a9e5b0448", "title": "РЕГЛАМЕНТ — система поиска работы и управления вакансиями", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-03"}, {"id": "6aea38388f08acf0c54313ab", "title": "ШАБЛОН — карточка вакансии / проекта", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-03"}, {"id": "6aea38398f083c2a9e5b048e", "title": "ЧЕК-ЛИСТ — ежедневный и еженедельный контроль поиска", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-03"}, {"id": "6aea383c8f08b5e6917164cb", "title": "ЖУРНАЛ — изменения системы поиска работы", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-03"}, {"id": "6aea417b8f08b5e69173c290", "title": "АУДИТ TickTick — результаты 03.11.2026", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-04"}, {"id": "6aec02608f087644990dd62d", "title": "АУДИТ TickTick — результаты 05.11.2026", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-05"}, {"id": "6aed542a8f0899596ec97312", "title": "АУДИТ TickTick — результаты 06.11.2026", "column": "Настройки", "priority": 3, "url": "", "rating": null, "tags": [], "due": "", "created": "2026-11-06"}, {"id": "6b1e67ab8f08c8ec3e01ae2c", "title": "Откликнуться: Gravity Field - Growth Product Manager / аналитик (AI)", "column": "Входящие", "priority": 3, "url": "https://hirify.me/jobs/1590266-growth-product-manager-ai", "rating": 7, "tags": ["ecom", "ai"], "due": "", "created": "2026-12-13"}, {"id": "6b1e67ac8f08e60fe13229d1", "title": "Откликнуться: edna - Продакт-менеджер (MarTech)", "column": "Входящие", "priority": 3, "url": "https://hh.ru/vacancy/139255445", "rating": 7, "tags": ["b2b-saas", "ai"], "due": "", "created": "2026-12-13"}, {"id": "6b1e67ac8f08049274ffea79", "title": "Откликнуться: Издательство МИФ - Продакт-менеджер (интернет-магазин)", "column": "Входящие", "priority": 3, "url": "https://hh.ru/vacancy/139662012", "rating": 7, "tags": ["ecom", "edtech"], "due": "", "created": "2026-12-13"}, {"id": "6b1e6d5a8f08c8ec3e02cd35", "title": "Откликнуться: Roistat - Тимлид группы аккаунтинга (221-305 тыс. руб.)", "column": "Входящие", "priority": 3, "url": "https://careerspace.app/job/274072", "rating": 8, "tags": ["b2b-saas"], "due": "", "created": "2026-12-13"}, {"id": "6b1e73a18f08c8ec3e03f683", "title": "Откликнуться: Хекслет - Директор по маркетингу (от 350 тыс. руб.)", "column": "Входящие", "priority": 5, "url": "https://h.careers/mentee/plus/jobs/74ff63be-2451-4447-b2ef-3e379b502bda", "rating": 9, "tags": ["edtech"], "due": "", "created": "2026-12-13"}, {"id": "6b1e73a18f081deabd14bd73", "title": "Откликнуться: Сотка - Партнер по росту EdTech (до 300 тыс. руб.)", "column": "Входящие", "priority": 5, "url": "https://izhevsk.hh.ru/vacancy/140306223", "rating": 9, "tags": ["edtech"], "due": "", "created": "2026-12-13"}, {"id": "6b1e73a28f081deabd14bd7d", "title": "Откликнуться: ДС-Софт (Consul AI) - Менеджер по развитию ИИ-продукта (до 250 тыс. руб.)", "column": "Входящие", "priority": 3, "url": "https://izhevsk.hh.ru/vacancy/140419620", "rating": 8, "tags": ["ai"], "due": "", "created": "2026-12-13"}, {"id": "6b1e73a28f08e60fe133511d", "title": "Откликнуться: Зерокодер - Руководитель комьюнити (до 250 тыс. руб.)", "column": "Входящие", "priority": 3, "url": "https://izhevsk.hh.ru/vacancy/139826484", "rating": 8, "tags": ["edtech", "ai"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77728f08c8ec3e04baf5", "title": "Откликнуться: Авито - Ведущий продакт-менеджер (логистика и предоплата)", "column": "Входящие", "priority": 3, "url": "https://career.avito.com/publications/upravlenie-produktom/d3eb6cec-008d-4fa7-9ca4-cf24b3793030/", "rating": 7, "tags": ["ecom"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77738f08e60fe133b51b", "title": "Откликнуться: Продуктовая команда (Литва/мир) - Продакт личного кабинета (Claude)", "column": "Входящие", "priority": 3, "url": "https://lnkd.in/p/dGVDMsZq", "rating": 7, "tags": ["b2b-saas", "ai"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77738f08e60fe133b523", "title": "Откликнуться: Symmetry - Продакт-менеджер приложения привычек (AI)", "column": "Входящие", "priority": 3, "url": "https://hirify.me/jobs/1599584-product-manager-ai-b2c-apps", "rating": 7, "tags": ["ai"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77738f08049275015275", "title": "Откликнуться: Издательство МИФ - Продуктовый маркетолог", "column": "Входящие", "priority": 3, "url": "https://izhevsk.hh.ru/vacancy/140417084", "rating": 7, "tags": ["ecom", "edtech"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77738f08b5fc7687dfe5", "title": "Откликнуться: NDA (Криптокошелек) - Руководитель привлечения и роста (от 834 тыс. руб.)", "column": "Входящие", "priority": 3, "url": "https://h.careers/mentee/plus/jobs/1d4892c8-20f1-4ffa-a0de-20cfbc861438", "rating": 7, "tags": ["fintech-crypto"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77748f081deabd152247", "title": "Откликнуться: SONOX - Коммерческий директор (200-400 тыс. руб.)", "column": "Входящие", "priority": 3, "url": "https://izhevsk.hh.ru/vacancy/140009284", "rating": 7, "tags": ["ecom"], "due": "", "created": "2026-12-13"}, {"id": "6b1e77748f08e60fe133b535", "title": "Откликнуться: Продамус - Продакт-менеджер", "column": "Входящие", "priority": 3, "url": "https://izhevsk.hh.ru/vacancy/139942369", "rating": 7, "tags": ["fintech-crypto", "edtech"], "due": "", "created": "2026-12-13"}], "tags": {"edtech": 16, "ai": 8, "ecom": 7, "agency-ops": 5, "b2b-saas": 5, "fintech-crypto": 4, "izhevsk": 1}}};
+const SENT_ST = new Set(['Отклик отправлен', 'Тестовое / Анкета', 'Скрининг / Созвон', 'Интервью', 'Оффер', 'Отказ / Архив']);
+const RESP_ST = new Set(['Скрининг / Созвон', 'Интервью', 'Оффер']);
+
+let state = {
+  dateFrom: DATA.min_date,
+  dateTo: DATA.max_date,
+  minRating: 0,
+  selectedSources: new Set(),
+  allSources: [],
+  channelState: 'all',
+  sphere: 'all',
+  srcSort: { key: 'c7', dir: -1 },
+  vacSort: { key: 'date', dir: -1 },
+};
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function shiftDate(iso, daysDelta) {
+  const d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() + daysDelta);
+  return d.toISOString().slice(0, 10);
+}
+
+function setPeriod(p, btn) {
+  document.querySelectorAll('#periodButtons .f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (p === 'all') {
+    state.dateFrom = DATA.min_date;
+    state.dateTo = DATA.max_date;
+  } else {
+    const days = parseInt(p, 10);
+    state.dateTo = DATA.max_date;
+    state.dateFrom = shiftDate(DATA.max_date, -(days - 1));
+  }
+  document.getElementById('dateFrom').value = state.dateFrom;
+  document.getElementById('dateTo').value = state.dateTo;
+  recomputeAndRender();
+}
+
+function onCustomDate() {
+  document.querySelectorAll('#periodButtons .f-btn').forEach(b => b.classList.remove('active'));
+  state.dateFrom = document.getElementById('dateFrom').value || DATA.min_date;
+  state.dateTo = document.getElementById('dateTo').value || DATA.max_date;
+  recomputeAndRender();
+}
+
+function setMinRating(r, btn) {
+  state.minRating = r;
+  document.querySelectorAll('[data-r]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  recomputeAndRender();
+}
+
+function toggleSourceMenu(e) {
+  e.stopPropagation();
+  document.getElementById('sourceMenu').classList.toggle('open');
+}
+
+document.addEventListener('click', () => {
+  const m = document.getElementById('sourceMenu');
+  if (m) m.classList.remove('open');
+});
+
+function toggleSourceItem(src, checked) {
+  if (checked) state.selectedSources.add(src);
+  else state.selectedSources.delete(src);
+  updateSourceBtnLabel();
+  recomputeAndRender();
+}
+
+function selectAllSources() {
+  state.selectedSources = new Set(state.allSources);
+  renderSourceMenu();
+  updateSourceBtnLabel();
+  recomputeAndRender();
+}
+
+function clearSources() {
+  state.selectedSources.clear();
+  renderSourceMenu();
+  updateSourceBtnLabel();
+  recomputeAndRender();
+}
+
+function updateSourceBtnLabel() {
+  const btn = document.getElementById('sourceBtn');
+  const cnt = state.selectedSources.size;
+  if (cnt === 0 || cnt === state.allSources.length) {
+    btn.textContent = 'Источники: Все ▾';
+    btn.classList.remove('has-filter');
+  } else {
+    btn.textContent = `Источники: выбрано ${cnt} ▾`;
+    btn.classList.add('has-filter');
+  }
+}
+
+function renderSourceMenu() {
+  const menu = document.getElementById('sourceMenu');
+  menu.innerHTML = `
+    <div class="ms-actions">
+      <button onclick="selectAllSources()">Выбрать все</button>
+      <button onclick="clearSources()">Сбросить</button>
+    </div>
+    ${state.allSources.map(s => `
+      <label class="ms-item">
+        <input type="checkbox" ${state.selectedSources.has(s) ? 'checked' : ''} onchange="toggleSourceItem('${s.replace(/'/g, "\'")}', this.checked)">
+        <span>${s}</span>
+      </label>
+    `).join('')}
+  `;
+}
+
+function sortSources(key) {
+  if (state.srcSort.key === key) state.srcSort.dir *= -1;
+  else state.srcSort = { key, dir: key === 'name' ? 1 : -1 };
+  recomputeAndRender();
+}
+
+function sortVacancies(key) {
+  if (state.vacSort.key === key) state.vacSort.dir *= -1;
+  else state.vacSort = { key, dir: key === 'company' || key === 'source' ? 1 : -1 };
+  recomputeAndRender();
+}
+
+function getFilteredBase() {
+  const filterSrc = state.selectedSources.size > 0 && state.selectedSources.size < state.allSources.length;
+  return DATA.vacancies.filter(v => {
+    if (v.date < state.dateFrom || v.date > state.dateTo) return false;
+    if (filterSrc && !state.selectedSources.has(v.source)) return false;
+    if (state.minRating > 0 && v.rating < state.minRating) return false;
+    return true;
+  });
+}
+
+function recomputeAndRender() {
+  const base = getFilteredBase();
+  const filtered = base;
+
+  const total = base.length;
+  const c7 = base.filter(v => v.rating >= 7).length;
+  const c8 = base.filter(v => v.rating >= 8).length;
+  const c9 = base.filter(v => v.rating >= 9).length;
+  const pct7 = total ? Math.round(c7 / total * 100) : 0;
+  const sent = base.filter(v => SENT_ST.has(v.status)).length;
+  const resp = base.filter(v => RESP_ST.has(v.status)).length;
+  const respPct = sent ? Math.round(resp / sent * 100) : 0;
+
+  // Sources aggregation
+  const srcMap = {};
+  base.forEach(v => {
+    if (!srcMap[v.source]) srcMap[v.source] = { name: v.source, total: 0, c7: 0, c8: 0, c9: 0 };
+    const s = srcMap[v.source];
+    s.total++;
+    if (v.rating >= 7) s.c7++;
+    if (v.rating >= 8) s.c8++;
+    if (v.rating >= 9) s.c9++;
+  });
+  const sources = Object.values(srcMap).map(s => ({ ...s, pct7: s.total ? Math.round(s.c7 / s.total * 100) : 0 }));
+  sources.sort((a, b) => {
+    const k = state.srcSort.key;
+    return a[k] > b[k] ? state.srcSort.dir : (a[k] < b[k] ? -state.srcSort.dir : 0);
+  });
+  const topSrc = [...sources].sort((a, b) => b.c7 - a.c7)[0] || { name: '-', c7: 0, pct7: 0 };
+
+  // Tab 1 KPIs
+  const tg = DATA.tg_meta;
+  document.getElementById('kpiSources').innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Разобрано за период</div>
+      <div class="kpi-val">${total}</div>
+      <div class="kpi-sub">${state.dateFrom.slice(5)} .. ${state.dateTo.slice(5)}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Качественный поток ★ 7+</div>
+      <div class="kpi-val">${c7} <span style="font-size:15px;color:var(--muted);font-weight:500">(${pct7}%)</span></div>
+      <div class="tier-row">
+        <span class="tier-pill">7+: ${c7}</span>
+        <span class="tier-pill">8+: ${c8}</span>
+        <span class="tier-pill t9">★ 9+: ${c9}</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Лидер по 7+</div>
+      <div class="kpi-val" style="font-size:20px;padding-top:4px">${topSrc.name}</div>
+      <div class="kpi-sub">${topSrc.c7} ролей 7+ (выход ${topSrc.pct7}%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Пул Telegram-каналов</div>
+      <div class="kpi-val">${tg.live} <span style="font-size:15px;color:var(--muted);font-weight:500">/ ${tg.target}+</span></div>
+      <div class="kpi-sub">На проверке: ${tg.testing} · Исключено: ${tg.deleted}</div>
+    </div>
+  `;
+
+  // Daily chart
+  const dayMap = {};
+  base.forEach(v => {
+    if (!dayMap[v.date]) dayMap[v.date] = { date: v.date, label: v.date_ru, total: 0, c7: 0, c8: 0, c9: 0 };
+    const d = dayMap[v.date];
+    d.total++;
+    if (v.rating >= 7) d.c7++;
+    if (v.rating >= 8) d.c8++;
+    if (v.rating >= 9) d.c9++;
+  });
+  const days = Object.values(dayMap).sort((a, b) => a.date.localeCompare(b.date));
+  const maxDay = Math.max(...days.map(d => d.total), 1);
+  document.getElementById('dailyChart').innerHTML = days.length ? days.map(d => {
+    const hTot = Math.max(Math.round((d.total / maxDay) * 125), 4);
+    const h7 = d.c7 ? Math.max(Math.round((d.c7 / maxDay) * 125), 4) : 0;
+    const h9 = d.c9 ? Math.max(Math.round((d.c9 / maxDay) * 125), 4) : 0;
+    return `
+      <div class="day-col" title="${d.label}: всего ${d.total} | 7+: ${d.c7} | 8+: ${d.c8} | 9+: ${d.c9}">
+        <div class="day-top">${d.c7 || ''}</div>
+        <div class="day-bars">
+          <div class="bar-v" style="height:${hTot}px;background:#374151"></div>
+          <div class="bar-v" style="height:${h7}px;background:#638cff"></div>
+          <div class="bar-v" style="height:${h9}px;background:#eab354"></div>
+        </div>
+        <div class="day-lbl">${d.label}</div>
+      </div>
+    `;
+  }).join('') : '<div style="color:var(--muted);font-size:13px;padding:20px">Нет данных за выбранный период</div>';
+
+  // Sources table
+  document.getElementById('sourcesTable').innerHTML = sources.map(src => `
+    <tr>
+      <td><strong>${src.name}</strong></td>
+      <td class="num">${src.total}</td>
+      <td class="num"><strong>${src.c7}</strong></td>
+      <td class="num">${src.c8}</td>
+      <td class="num">${src.c9 ? `<span class="chip chip-gold">★ ${src.c9}</span>` : '<span style="color:var(--muted)">0</span>'}</td>
+      <td class="num"><span class="bar-track"><span class="bar-fill" style="width:${src.pct7}%"></span></span>${src.pct7}%</td>
+    </tr>
+  `).join('');
+
+  // Skill gaps dynamically for filtered period
+  const gaps = DATA.skill_patterns.map(p => {
+    const rx = new RegExp(p.regex, 'i');
+    const matched = base.filter(v => rx.test(v.risk + ' ' + v.role));
+    const m7 = matched.filter(v => v.rating >= 7);
+    const m8 = matched.filter(v => v.rating >= 8);
+    const comps = [...new Set(m7.map(v => v.company))].slice(0, 5);
+    return { ...p, m7: m7.length, m8: m8.length, companies: comps };
+  }).sort((a, b) => b.m7 - a.m7);
+
+  const topGap = gaps[0] || { skill: '-', m7: 0 };
+  document.getElementById('kpiSkills').innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Попадание в рынок (7+)</div>
+      <div class="kpi-val">${pct7}%</div>
+      <div class="tier-row">
+        <span class="tier-pill">7+: ${c7}</span>
+        <span class="tier-pill">8+: ${c8}</span>
+        <span class="tier-pill t9">★ 9+: ${c9}</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Главный барьер в 7+</div>
+      <div class="kpi-val" style="font-size:15px;line-height:1.35;padding-top:4px">${topGap.skill}</div>
+      <div class="kpi-sub">Встречается в ${topGap.m7} ролях 7+ за период</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Показано в таблице</div>
+      <div class="kpi-val">${filtered.length}</div>
+      <div class="kpi-sub">С учетом фильтра звезд (${state.minRating ? '★ ' + state.minRating + '+' : 'Все'})</div>
+    </div>
+  `;
+
+  document.getElementById('skillsList').innerHTML = gaps.map((g, i) => `
+    <div class="skill-card">
+      <div>
+        <div class="skill-title">${i + 1}. ${g.skill}</div>
+        <div class="skill-meta">
+          <span class="chip">${g.type}</span>
+          <span>Срок: <strong>${g.effort}</strong></span>
+          <span>В 7+: <strong>${g.m7}</strong> (в 8+: ${g.m8})</span>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted)">Примеры: ${g.companies.join(', ') || 'нет за период'}</div>
+      </div>
+      <div class="skill-action">
+        <div style="margin-bottom:6px">${g.impact}</div>
+        <div><strong>Шаг:</strong> ${g.action}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Sorted vacancies table
+  const sortedV = [...filtered].sort((a, b) => {
+    const k = state.vacSort.key;
+    return a[k] > b[k] ? state.vacSort.dir : (a[k] < b[k] ? -state.vacSort.dir : 0);
+  }).slice(0, 60);
+  document.getElementById('starVacanciesTable').innerHTML = sortedV.map(v => `
+    <tr>
+      <td style="white-space:nowrap;color:var(--muted)">${v.date_ru}</td>
+      <td class="num"><span class="chip ${v.rating >= 9 ? 'chip-gold' : ''}">${v.rating >= 9 ? '★ ' : ''}${v.rating}/10</span></td>
+      <td><strong>${v.company}</strong> - ${v.url ? `<a href="${v.url}" target="_blank">${v.role}</a>` : v.role}</td>
+      <td style="color:var(--muted)">${v.source}</td>
+      <td>${v.status}</td>
+      <td style="color:var(--muted);max-width:340px">${v.risk}</td>
+    </tr>
+  `).join('');
+
+  // Tab 3 KPIs & Funnel
+  const ttVac = DATA.ticktick.tasks.filter(t => t.tags && t.tags.length > 0).length;
+  document.getElementById('kpiFunnel').innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">Вакансий в TickTick</div>
+      <div class="kpi-val">${ttVac}</div>
+      <div class="kpi-sub">Размечены по ${Object.keys(DATA.ticktick.tags).length} сферам</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Отклики за период</div>
+      <div class="kpi-val">${sent}</div>
+      <div class="kpi-sub">${c8 ? Math.round(sent / c8 * 100) : 0}% от ролей 8+</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ответы / Скрининги</div>
+      <div class="kpi-val">${resp} <span style="font-size:15px;color:var(--muted);font-weight:500">(${respPct}%)</span></div>
+      <div class="kpi-sub">Цель: от 10%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Офферы</div>
+      <div class="kpi-val">0</div>
+      <div class="kpi-sub">Фокус: 250-450+ тыс. руб. на руки</div>
+    </div>
+  `;
+
+  const steps = [
+    { lbl: 'Разобрано всего', val: total, color: '#374151' },
+    { lbl: '★ Рейтинг 7+', val: c7, color: '#4d6bbf' },
+    { lbl: 'Рейтинг 8+', val: c8, color: '#638cff' },
+    { lbl: '★ Топ 9+', val: c9, color: '#eab354' },
+    { lbl: 'Отклики отправлены', val: sent, color: '#45c486' },
+    { lbl: 'Ответы / Скрининги', val: resp, color: '#38bdf8' },
+  ];
+  document.getElementById('funnelBars').innerHTML = steps.map(st => {
+    const pct = total ? Math.max(Math.round((st.val / total) * 100), st.val > 0 ? 3 : 0) : 0;
+    return `
+      <div class="funnel-row">
+        <div>${st.lbl}</div>
+        <div class="funnel-bar-bg"><div class="funnel-bar" style="width:${pct}%;background:${st.color}"></div></div>
+        <div class="num"><strong>${st.val}</strong> <span style="color:var(--muted)">(${total ? Math.round((st.val / total) * 100) : 0}%)</span></div>
+      </div>
+    `;
+  }).join('');
+
+  // Categories
+  const catMap = {};
+  base.forEach(v => {
+    if (!catMap[v.category]) catMap[v.category] = { name: v.category, total: 0, c7: 0, c8: 0, c9: 0, sent: 0, resp: 0 };
+    const c = catMap[v.category];
+    c.total++;
+    if (v.rating >= 7) c.c7++;
+    if (v.rating >= 8) c.c8++;
+    if (v.rating >= 9) c.c9++;
+    if (SENT_ST.has(v.status)) c.sent++;
+    if (RESP_ST.has(v.status)) c.resp++;
+  });
+  document.getElementById('catTable').innerHTML = Object.values(catMap).map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td class="num">${c.total}</td>
+      <td class="num">${c.c7} / ${c.c8} / <span style="color:var(--gold)">${c.c9}</span></td>
+      <td class="num">${c.sent}</td>
+      <td class="num">${c.resp}</td>
+    </tr>
+  `).join('');
+
+  renderKanban();
+}
+
+function renderChannels(st) {
+  const list = st === 'all' ? DATA.channels : DATA.channels.filter(c => c.state === st);
+  document.getElementById('channelsTable').innerHTML = list.map(c => `
+    <tr>
+      <td><a href="${c.url}" target="_blank"><strong>${c.handle}</strong></a></td>
+      <td style="color:var(--text-2)">${c.focus}</td>
+      <td><span class="chip chip-${c.state}">${c.state_label}</span></td>
+      <td class="num">${c.rel_8 ? `<span class="chip chip-gold">★ ${c.rel_8}</span>` : '<span style="color:var(--muted)">0</span>'}</td>
+      <td style="color:var(--muted)">${c.verdict}</td>
+    </tr>
+  `).join('');
+}
+
+function filterChannels(st, btn) {
+  document.querySelectorAll('#chFilters .f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderChannels(st);
+}
+
+function filterSphere(sphere, btn) {
+  state.sphere = sphere;
+  document.querySelectorAll('#sphereFilters .f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderKanban();
+}
+
+function renderKanban() {
+  const cols = DATA.ticktick.columns.length ? DATA.ticktick.columns : ['Входящие', 'Отклики', 'Приглашения и ТЗ'];
+  const tasks = DATA.ticktick.tasks.filter(t => {
+    if (!t.tags || !t.tags.length) return false;
+    if (state.sphere !== 'all' && !t.tags.includes(state.sphere)) return false;
+    if (state.minRating > 0 && t.rating && t.rating < state.minRating) return false;
+    return true;
+  });
+  document.getElementById('kanbanBoard').innerHTML = cols.map(colName => {
+    const cards = tasks.filter(t => t.column === colName);
+    return `
+      <div class="k-col">
+        <div class="k-col-title"><span>${colName}</span><span class="chip">${cards.length}</span></div>
+        ${cards.length ? cards.map(t => `
+          <div class="k-card">
+            <div class="k-card-title">${t.priority === 5 ? '<span style="color:var(--gold)">★ </span>' : ''}${t.url ? `<a href="${t.url}" target="_blank">${t.title}</a>` : t.title}</div>
+            <div class="k-card-tags">${t.tags.map(tg => `<span class="k-tag">#${tg}</span>`).join('')}</div>
+            <div class="k-card-meta">
+              <span>${t.rating ? t.rating + '/10' : ''}</span>
+              <span>${t.due ? 'до ' + t.due : ''}</span>
+            </div>
+          </div>
+        `).join('') : '<div style="color:var(--muted);font-size:12px">Пусто</div>'}
+      </div>
+    `;
+  }).join('');
+}
+
+function init() {
+  document.getElementById('updatedAt').textContent = DATA.updated_at;
+  document.getElementById('dateFrom').value = DATA.min_date;
+  document.getElementById('dateTo').value = DATA.max_date;
+
+  state.allSources = [...new Set(DATA.vacancies.map(v => v.source))].sort();
+  state.selectedSources = new Set(state.allSources);
+  renderSourceMenu();
+  updateSourceBtnLabel();
+
+  const ttVac = DATA.ticktick.tasks.filter(t => t.tags && t.tags.length > 0).length;
+  const sphereTags = Object.entries(DATA.ticktick.tags);
+  document.getElementById('sphereFilters').innerHTML =
+    `<button class="f-btn active" onclick="filterSphere('all', this)">Все сферы (${ttVac})</button>` +
+    sphereTags.map(([tg, cnt]) => `<button class="f-btn" onclick="filterSphere('${tg}', this)">#${tg} (${cnt})</button>`).join('');
+
+  renderChannels('all');
+  recomputeAndRender();
+}
+
+init();
+</script>
+</body>
+</html>
