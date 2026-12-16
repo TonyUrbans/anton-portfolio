@@ -1251,6 +1251,7 @@
           <a class="nav-link" href="#human">Человек</a>
         </div>
         <div class="nav-actions">
+          <button class="icon-btn" id="langBtn" type="button" title="Switch language (RU / EN)" aria-label="Switch language" style="font-weight:700;font-size:0.74rem;letter-spacing:0.04em;width:auto;padding:0 10px;">EN</button>
           <button class="icon-btn" id="themeBtn" type="button" title="Сменить тему" aria-label="Сменить тему">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
@@ -2491,6 +2492,367 @@
       if (e.key === 'ArrowLeft') stepGallery(-1);
       if (e.key === 'ArrowRight') stepGallery(1);
     });
+  </script>
+
+  <script>
+    (function initI18n() {
+      const CASES_EN = {
+        cryptor: {
+          role: "Chief Operating Officer (COO)",
+          period: "Jan 2024 - Mar 2025",
+          headline: "2x+ key division monthly profit in 1.5 months (10-12M to 25M RUB/mo)",
+          lead: "Took operations off the founder's plate, pivoted the business from info-products to a Bybit affiliate model, scaled the club and media, and automated support with an AI bot.",
+          bars: [
+            { label: "Key division profit (in 1.5 months)", oldTxt: "10-12M", newTxt: "25M RUB/mo", oldPct: 44, newPct: 100 },
+            { label: "New Bybit referrals flow", oldTxt: "300/mo", newTxt: "1,000/mo", oldPct: 30, newPct: 100 },
+            { label: "Time-to-first-deposit (6.7x faster)", oldTxt: "10 mo", newTxt: "1.5 mo", oldPct: 100, newPct: 15, reverse: true },
+            { label: "Paid community club (in a few weeks)", oldTxt: "168", newTxt: "1,000 members", oldPct: 17, newPct: 100 },
+            { label: "1st-line support (AI bot in Telegram)", oldTxt: "3 ppl", newTxt: "1 person", oldPct: 100, newPct: 33, reverse: true }
+          ],
+          pills: [
+            "Bybit cohort analytics",
+            "SCALP channel mechanics at $300 deposit",
+            "3 SCALP launches: 7.2M RUB",
+            "YouTube 60K to 150K (+6.3M views)",
+            "Telegram 15K to 40K",
+            "Notion + daily P&L"
+          ],
+          chartTitle: "Monthly Cumulative Financial Result (Sep 2024 - Feb 2025)",
+          chartSub: "Bybit referral revenue + other streams (M RUB)",
+          footnote: "Based on P&L and Bybit exports: 14.16M RUB over 6 months is gross before affiliate expenses. Average monthly result grew from 0.97M in Sep-Oct to 3.05M RUB in Nov-Feb (+214%)."
+        },
+        coffeelike: {
+          role: "Franchising Director",
+          period: "Mar 2014 - Jul 2017",
+          headline: "Scaled network from 20 to 300+ partners & 380 coffee shops with unit-level P&L control",
+          lead: "Built a 45-person franchising department from scratch: united sales, launches, QA, crisis management, and launched a profitable trading house.",
+          bars: [
+            { label: "Coffee Like partner network", oldTxt: "20 partners", newTxt: "300+ partners (380 shops)", oldPct: 7, newPct: 100 },
+            { label: "Partner satisfaction (NPS)", oldTxt: "5.7", newTxt: "8.2", oldPct: 57, newPct: 82 },
+            { label: "Trading house turnover & margin", oldTxt: "0", newTxt: "8.5M RUB/mo (35% margin)", oldPct: 5, newPct: 100 }
+          ],
+          pills: [
+            "45 people in department via team leads",
+            "160-point audit across 104 locations / 43 partners",
+            "Plan-fact & anti-crisis management",
+            "Knowledge base & launch standards"
+          ],
+          chartTitle: "Network Expansion & NPS Growth",
+          chartSub: "Locations scaled 19x while raising partner NPS from 5.7 to 8.2",
+          footnote: "Built the full operational backbone of a nationwide franchise network."
+        },
+        adamant: {
+          role: "Growth & Product Lead",
+          period: "2025",
+          headline: "Rebuilt product & funnel in 3-4 days: +70% revenue at >500% ROMI",
+          lead: "Diagnosed funnel bottlenecks, redesigned offer packaging, pricing, and landing conversion without inflating ad spend.",
+          bars: [
+            { label: "Funnel conversion rate", oldTxt: "9%", newTxt: "16%", oldPct: 56, newPct: 100 },
+            { label: "Revenue growth in 3 days", oldTxt: "Base", newTxt: "+70% revenue", oldPct: 59, newPct: 100 },
+            { label: "Return on Marketing Investment (ROMI)", oldTxt: "Target", newTxt: ">500% ROMI", oldPct: 40, newPct: 100 }
+          ],
+          pills: [
+            "Offer & positioning overhaul",
+            "Landing & checkout funnel fix",
+            "Rapid 3-4 day sprint execution"
+          ],
+          chartTitle: "3-Day Funnel Sprint Impact",
+          chartSub: "Conversion 9% -> 16%, +70% revenue, ROMI >500%",
+          footnote: "Fast hypothesis-driven turnaround without rewriting core tech."
+        },
+        urbans: {
+          role: "Co-Founder & COO",
+          period: "Aug 2018 - Sep 2021",
+          headline: "Built a 1.5M+ RUB/mo digital agency with 45% net margin & 50+ beauty clients",
+          lead: "Created a recurring-revenue agency model, delivered ~150 new clients/mo per barbershop at 100-120 RUB CPA, and exited leaving a self-running system.",
+          bars: [
+            { label: "Monthly agency revenue", oldTxt: "Start", newTxt: "1.5M+ RUB/mo", oldPct: 15, newPct: 100 },
+            { label: "Agency net margin", oldTxt: "Market ~20%", newTxt: "45% margin", oldPct: 44, newPct: 100 },
+            { label: "Kolesa Tut orders / mo", oldTxt: "213/mo", newTxt: "800/mo", oldPct: 27, newPct: 100 },
+            { label: "Customer acquisition cost (CPA)", oldTxt: "108 RUB", newTxt: "30 RUB (-72%)", oldPct: 100, newPct: 28, reverse: true }
+          ],
+          pills: [
+            "50+ barbershops & salons: ~150 new clients/mo at 100-120 RUB CPA",
+            "30-35 active retainers (peak 38), ~45% margin",
+            "Kolesa Tut: 213 to 800 orders/mo",
+            "Paluba: 198 clients/mo at 37 RUB",
+            "Handed over a working system on exit"
+          ],
+          chartTitle: "Client Portfolio Impact",
+          chartSub: "Order growth & CPA reduction across client accounts",
+          footnote: "Co-owned agency. Full-cycle management: CustDev, CJM, lead generation, project economics, and contractor network."
+        }
+      };
+
+      const TRACK_EN = [
+        {
+          year: "2001-2014",
+          title: "FMCG & Distribution",
+          role: "From Merchandiser to Commercial Director",
+          desc: "13 years of commercial foundation: wholesale, retail chains, margin management, middle management, and commercial plans.",
+          kpi: "P&L & B2B Sales Foundation"
+        },
+        {
+          year: "2014-2017",
+          title: "Coffee Like",
+          role: "Franchising Director",
+          desc: "Built a 45-person department from scratch, grew network from 20 to 300+ partners and 380 shops, launched an 8.5M RUB/mo trading house and a 160-point audit system.",
+          kpi: "380 shops - NPS 8.2"
+        },
+        {
+          year: "2017-2019",
+          title: "Moy Kassir",
+          role: "Commercial Director",
+          desc: "Built an IT-service B2B sales department from zero, established predictable client acquisition with high retention.",
+          kpi: "50+ clients/mo - LTV >1.5 yrs"
+        },
+        {
+          year: "2018-2021",
+          title: "urbans.digital",
+          role: "Co-Founder & COO",
+          desc: "Launched and scaled a recurring digital agency (30-35 clients, peak 38), expanded into EdTech and complex funnels, exited cleanly.",
+          kpi: "1.5M+ RUB/mo - 45% Margin"
+        },
+        {
+          year: "2021-2023",
+          title: "EdTech & Dubai (Ventures)",
+          role: "Product & Market Launches",
+          desc: "Yoga Academy (2M RUB in 2 days), launched 3 Lifehacker Coffee locations in Dubai in 4 months, '3rd Place' EdTech partner model, unified P&L for 12 clinics in SMMmedicine.",
+          kpi: "4 launches in RU & UAE"
+        },
+        {
+          year: "2024-2025",
+          title: "CRYPTOR",
+          role: "Chief Operating Officer (COO)",
+          desc: "Took operations off the founder, rebuilt Bybit affiliate by cohorts, scaled club & media, automated 1st-line support with an AI bot (3 to 1 person).",
+          kpi: "25M RUB/mo - AI Support",
+          highlight: true
+        },
+        {
+          year: "2025-2026",
+          title: "Growth & AI Systems",
+          role: "Adamant + AI Automation",
+          desc: "Turned around Adamant funnel in 3-4 days (+70% revenue, >500% ROMI). In 2026 built autonomous LLM/MCP monitoring & data routing pipelines with zero dev budget.",
+          kpi: "+70% revenue - LLM/MCP",
+          highlight: true
+        }
+      ];
+
+      const GALLERY_EN = [
+        { src: "assets/art_dashboard.png", cap: "CRYPTOR: Before/After (+147% volume, +96% commissions)" },
+        { src: "assets/art_cohort.jpg", cap: "Bybit Affiliate Cohort Growth" },
+        { src: "assets/art_youtube.jpg", cap: "YouTube: 6.4M views, 151K subscribers" },
+        { src: "assets/art_ctr.jpg", cap: "CTR up to 21.1% (20+ thumbnail iterations per video)" },
+        { src: "assets/art_club_pack.jpg", cap: "Bybit Premium Product Packaging" },
+        { src: "assets/art_club_screen1.jpg", cap: "CRYPTOR Club: Main Screen & Positioning" },
+        { src: "assets/art_club_screen2.jpg", cap: "CRYPTOR Club: Value & Mechanics" },
+        { src: "assets/art_club_screen3.jpg", cap: "CRYPTOR Club: Programs & Tiers" },
+        { src: "assets/art_club_screen4.jpg", cap: "CRYPTOR Club: Case Studies & Proof" },
+        { src: "assets/art_club_screen5.jpg", cap: "CRYPTOR Club: Onboarding & Community" },
+        { src: "assets/art_club_screen6.jpg", cap: "CRYPTOR Club: Conversion & Checkout" }
+      ];
+
+      const RU_ORIGINALS = new Map();
+      function swapText(selector, enHtml, isHtml = false) {
+        document.querySelectorAll(selector).forEach((el, idx) => {
+          const key = selector + "::" + idx;
+          if (!RU_ORIGINALS.has(key)) {
+            RU_ORIGINALS.set(key, isHtml ? el.innerHTML : el.textContent);
+          }
+          const val = Array.isArray(enHtml) ? enHtml[idx] : enHtml;
+          if (val === undefined) return;
+          if (currentLang === "en") {
+            if (isHtml) el.innerHTML = val;
+            else el.textContent = val;
+          } else {
+            const orig = RU_ORIGINALS.get(key);
+            if (isHtml) el.innerHTML = orig;
+            else el.textContent = orig;
+          }
+        });
+      }
+
+      // Backup original RU CASES & TRACK
+      const RU_CASES = JSON.parse(JSON.stringify(CASES));
+      const RU_TRACK = JSON.parse(JSON.stringify(TRACK));
+      const RU_GALLERY = typeof GALLERY !== "undefined" ? JSON.parse(JSON.stringify(GALLERY)) : [];
+
+      let currentLang = "ru";
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        localStorage.setItem("anton_lang", lang);
+
+        const langBtn = document.getElementById("langBtn");
+        if (langBtn) langBtn.textContent = lang === "en" ? "RU" : "EN";
+
+        document.title = lang === "en"
+          ? "Anton Urbanovich — (AI) COO · Product · Growth Architect"
+          : "Урбанович Антон — (AI) COO · Product · Архитектор роста";
+
+        // Nav & Brand
+        swapText(".brand-mark span", "Anton Urbanovich");
+        swapText(".nav-link", ["Impact", "Career Track", "COO System", "Skills", "Human"]);
+        swapText(".nav-cta", "Message in TG");
+
+        // Hero
+        swapText(".hero-kicker", "Open to roles: COO · Head of Product · AI & Growth");
+        swapText("h1.hero-title", "Anton Urbanovich");
+        swapText(".hero-role", "(AI) COO · Product · Growth Architect");
+        swapText(".hero-lead", "<strong>I take operations off the founder's plate</strong> and connect product, marketing, sales, finance, and AI systems (Antigravity, MCP, agents) into a single profit growth engine.", true);
+        swapText(".hero-pillar", [
+          "<strong>01 · Operations:</strong> systems, KPIs & rhythm for teams up to 45",
+          "<strong>02 · Product & Money:</strong> funnel & unit-economics leverage",
+          "<strong>03 · (AI) Leverage:</strong> agents & MCP instead of bloating payroll"
+        ], true);
+        swapText(".hero-meta-line", "<strong>25 years</strong> in business · Teams <strong>up to 45</strong> · EdTech · Digital · AI", true);
+        swapText(".hero-cta-primary", "Discuss a task in Telegram");
+        swapText(".resume-label", "Resume PDF:");
+        swapText(".resume-pill", ["COO / Operations", "Product / AI", "CMO / Producer"]);
+
+        // 4 Bento cards
+        swapText(".bento-badge", ["25M RUB/mo", "NPS 5.7 -> 8.2", "ROMI >500%", "PAYROLL -67% · 24/7"]);
+        swapText(".bento-val", ["2x+ in 1.5 mo", "380 shops / 2 yrs", "+70% in 3 days", "3 -> 1 pilot"]);
+        swapText(".bento-desc", [
+          "to monthly division profit (from 10-12M to 25M RUB)",
+          "rapid expansion from 20 to 300+ partners without losing quality",
+          "to revenue after funnel overhaul while holding ROMI",
+          "AI handles routine: specialist tunes algorithms & top cases"
+        ]);
+
+        // Sections headers & eyebrows
+        swapText("#impact .eyebrow", "01 / Proven Impact in Numbers");
+        swapText("#impact .section-title", "Business Impact Through Numbers");
+        swapText("#impact .section-sub", "Click any case below — charts and before/after metrics update in real time.");
+
+        swapText("#impact .case-tab-sub", [
+          "Profit 10-12M to 25M RUB",
+          "20 to 300+ partners, 380 shops",
+          "+70% revenue, ROMI >500%",
+          "1.5M+ RUB/mo, 45% margin"
+        ]);
+
+        // Secondary 4 pressure cards
+        swapText("#impact .mini-card-kicker", "Launches Under Pressure · Drama, Decisions & Results");
+        swapText("#impact .mini-card-metric", [
+          "3 shops in 4 mo",
+          "2M RUB / 2 days",
+          "12 projects in P&L",
+          "0 RUB dev budget"
+        ]);
+        swapText("#impact .mini-card-title", [
+          "Lifehacker Coffee, UAE",
+          "Yoga Academy (EdTech)",
+          "SMMmedicine & '3rd Place'",
+          "(AI) Agents & MCP (2024-2026)"
+        ]);
+        swapText("#impact .mini-card-text", [
+          "Challenge: enter Dubai from zero without a local entity under sanctions. Result: 3 coffee shops in 4 months, 25%+ margin from week one.",
+          "Challenge: fast launch of a mass product from scratch. Result: 50 CustDev interviews, 19,900 RUB product — 500K day 1, 1.5M day 2.",
+          "Challenge: fragmented analytics across 12 clinics & a new EdTech partner model. Result: unified P&L contour & first 2 partners.",
+          "Challenge: 10x speed-up without hiring developers. Result: autonomous LLM/MCP pipelines & Telegram AI support bot."
+        ]);
+
+        // Track section
+        swapText("#track .eyebrow", "02 / Career Trajectory");
+        swapText("#track .section-title", "25 Years from Sales Floor to (AI) COO");
+        swapText("#track .section-sub", "Click any milestone to inspect scope, decisions, and outcomes.");
+
+        // System COO section
+        swapText("#system .eyebrow", "03 / Operating System");
+        swapText("#system .section-title", "How I Run Operations as COO");
+        swapText("#system .section-sub", "Three pillars that remove chaos from the founder and turn growth into a predictable process.");
+        swapText("#system .pillar-title", [
+          "1. Rhythm & Management Cadence",
+          "2. Unit Economics & Bottlenecks",
+          "3. AI Leverage Without Payroll Bloat"
+        ]);
+        swapText("#system .pillar-text", [
+          "Weekly leadership syncs by metrics, single owner per agreement, Notion/TickTick transparency, and 90-day onboarding.",
+          "P&L, cash flow, cohorts, and conversion audits. I spot where margin leaks first and fix it in days, not quarters.",
+          "Deploy LLM agents, MCP pipelines, and support bots so key specialists solve high-leverage tasks instead of routine."
+        ]);
+
+        // Skills section
+        swapText("#skills .eyebrow", "04 / Capabilities");
+        swapText("#skills .section-title", "Hard Skills & Management Code");
+        swapText("#skills .section-sub", "Broad scope: I run the entire business system, not an isolated silo.");
+        swapText("#skills .radar-title", "COO Competency Radar");
+        swapText("#skills .radar-sub", "Backed by live projects & numbers");
+        swapText("#skills .stack-heading", "Verified Tools & Methodologies:");
+        swapText("#skills .soft-title", [
+          "True Partner to the Founder",
+          "Directness & Radical Honesty",
+          "Hands-On Mentorship",
+          "Execution Under Constraints"
+        ]);
+        swapText("#skills .soft-text", [
+          "I don't compete with the owner or claim team wins. I turn the founder's vision into a disciplined execution machine.",
+          "I call things as they are based on facts. I will flag vanity 'growth' early and bring a concrete action plan.",
+          "I build strong teams and grow people personally. Specialists stay for clarity, respect, and fair rules.",
+          "Frugal with company capital. Launched businesses in Dubai without a local entity and built AI systems with zero dev budget."
+        ]);
+
+        // Human section
+        swapText("#human .eyebrow", "05 / Human Behind the Numbers");
+        swapText("#human .section-title", "Why It's Easy & Reliable to Work With Me");
+        swapText("#human .section-sub", "A strong COO is not just P&L spreadsheets — it's stamina, energy, and shared values.");
+        swapText("#human .human-card-title", ["Sports & Endurance", "My Rules of the Game", "Education & Foundation"]);
+        swapText("#human .tri-sub", "Half-Ironman Triathlon Finisher");
+        swapText("#human .tri-desc", "I know how to pace long distances, manage energy, and finish strong when things get tough.");
+        swapText("#human .tri-leg-label", ["Swim", "Bike", "Run"]);
+        swapText("#human .sport-pill", ["Lawn Tennis", "Snowboarding", "Mentoring"]);
+        swapText("#human .rules-heading", ["What I Build On", "What I Reject"]);
+        swapText("#human .rules-text", [
+          "Honesty, mutual support, care for people, teamwork, transparent metrics, and frugal capital allocation.",
+          "Lies, double standards, 'seagull management', and toxic office politics instead of solving problems."
+        ]);
+        swapText("#human .refs-line", "References on request: CEO of CRYPTOR BLOG (Alexander Korovkin), International Dev Director at Lifehacker (Anton Dunda).");
+        swapText("#human .edu-sub", "Continuous upgrade of management optics");
+        swapText("#human .lang-line", "Languages: Russian (Native), English (B2 - working written).");
+
+        // Footer CTA
+        swapText("#contact .eyebrow", "Next Step");
+        swapText("#contact .cta-title", "Ready to Take Over Operations & Grow Profit");
+        swapText("#contact .cta-sub", "Send two lines about your business and main goal for the next 3-6 months — let's have a 20-minute call to see where I can deliver maximum impact.");
+        swapText("#contact .cta-main-btn", "Message in Telegram (@tonyurbn)");
+        swapText("#contact .copy-phone-btn", "Copy phone");
+        swapText("#contact .copy-email-btn", "Copy email");
+        swapText("#contact .footer-meta", "Anton Urbanovich - Izhevsk (UTC+4) - Remote (RU / Global) or Hybrid - Ready for business trips");
+
+        // Swap JS data objects & re-render interactive widgets
+        const srcCases = lang === "en" ? CASES_EN : RU_CASES;
+        Object.keys(CASES).forEach(k => { if (srcCases[k]) CASES[k] = JSON.parse(JSON.stringify(srcCases[k])); });
+
+        const srcTrack = lang === "en" ? TRACK_EN : RU_TRACK;
+        TRACK.splice(0, TRACK.length, ...JSON.parse(JSON.stringify(srcTrack)));
+
+        if (typeof GALLERY !== "undefined") {
+          const srcGal = lang === "en" ? GALLERY_EN : RU_GALLERY;
+          GALLERY.splice(0, GALLERY.length, ...JSON.parse(JSON.stringify(srcGal)));
+        }
+
+        // Re-render active tabs
+        const activeCaseBtn = document.querySelector(".case-tab.active");
+        if (activeCaseBtn && typeof renderCase === "function") {
+          renderCase(activeCaseBtn.dataset.case || "cryptor");
+        }
+        const activeTrackNode = document.querySelector(".track-node.active");
+        if (activeTrackNode && typeof selectTrack === "function") {
+          selectTrack(Number(activeTrackNode.dataset.idx || 5));
+        }
+      }
+
+      document.getElementById("langBtn")?.addEventListener("click", () => {
+        applyLanguage(currentLang === "ru" ? "en" : "ru");
+      });
+
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      const savedLang = localStorage.getItem("anton_lang");
+      const initial = urlLang === "en" || (!urlLang && savedLang === "en") ? "en" : "ru";
+      if (initial === "en") applyLanguage("en");
+    })();
   </script>
 </body>
 </html>
