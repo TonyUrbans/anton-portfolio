@@ -2187,10 +2187,18 @@
     /* ============================================================
        4. RADAR CHART (SVG)
        ============================================================ */
-    (function drawRadar() {
+    window.drawRadar = function drawRadar(lang) {
+      const isEn = (lang || document.documentElement.lang) === "en";
       const svg = document.getElementById("radarSvg");
       const cx = 230, cy = 155, maxR = 92;
-      const axes = [
+      const axes = isEn ? [
+        { lines: ["Operations & P&L"], val: 0.96 },
+        { lines: ["Product", "& CustDev"], val: 0.90 },
+        { lines: ["Growth", "& Funnels"], val: 0.93 },
+        { lines: ["Teams & Hiring"], val: 0.92 },
+        { lines: ["Franchising", "& B2B"], val: 0.90 },
+        { lines: ["AI &", "Automation"], val: 0.85 }
+      ] : [
         { lines: ["Операционка и P&L"], val: 0.96 },
         { lines: ["Продукт", "и CustDev"], val: 0.90 },
         { lines: ["Growth", "и воронки"], val: 0.93 },
@@ -2241,7 +2249,8 @@
       });
 
       svg.innerHTML = out;
-    })();
+    };
+    window.drawRadar("ru");
 
     /* ============================================================
        5. INTERACTIVE SPOTLIGHT + SCROLL PROGRESS + COUNTERS + REVEAL
@@ -2697,36 +2706,56 @@
         swapText(".nav-cta", "Message in TG");
 
         // Hero
-        swapText(".hero-kicker", "Open to roles: COO · Head of Product · AI & Growth");
+        swapText(".status-chip", '<span class="pulse-dot"></span>Open to roles: COO · Head of Product · AI &amp; Growth', true);
         swapText("h1.hero-title", "Anton Urbanovich");
-        swapText(".hero-role", "(AI) COO · Product · Growth Architect");
-        swapText(".hero-lead", "<strong>I take operations off the founder's plate</strong> and connect product, marketing, sales, finance, and AI systems (Antigravity, MCP, agents) into a single profit growth engine.", true);
-        swapText(".hero-pillar", [
-          "<strong>01 · Operations:</strong> systems, KPIs & rhythm for teams up to 45",
-          "<strong>02 · Product & Money:</strong> funnel & unit-economics leverage",
-          "<strong>03 · (AI) Leverage:</strong> agents & MCP instead of bloating payroll"
+        swapText(".hero-kicker", "(AI) COO · Product · Growth Architect");
+        swapText(".hero-subtitle", "<strong>I take operations off the founder's plate</strong> and connect product, marketing, sales, finance, and AI systems (Antigravity, MCP, agents) into a single profit growth engine.", true);
+        swapText(".hero-left > div:first-child > div:nth-of-type(3) > div", [
+          '<strong style="color:var(--gold);">01 · Operations:</strong> systems, KPIs &amp; rhythm for teams up to 45',
+          '<strong style="color:var(--emerald);">02 · Product &amp; Money:</strong> funnel &amp; unit-economics leverage',
+          '<strong style="color:var(--indigo);">03 · (AI) Leverage:</strong> agents &amp; MCP instead of bloating payroll'
         ], true);
-        swapText(".hero-meta-line", "<strong>25 years</strong> in business · Teams <strong>up to 45</strong> · EdTech · Digital · AI", true);
-        swapText(".hero-cta-primary", "Discuss a task in Telegram");
-        swapText(".resume-label", "Resume PDF:");
-        swapText(".resume-pill", ["COO / Operations", "Product / AI", "CMO / Producer"]);
+        swapText(".hero-left > div:first-child > div:nth-of-type(4)", '<strong style="color:var(--gold);">25 years</strong> in business &nbsp;&middot;&nbsp; Teams <strong style="color:var(--text);">up to 45</strong> &nbsp;&middot;&nbsp; EdTech &middot; Digital &middot; AI', true);
+
+        const heroCtaEl = document.querySelector(".hero-left .btn-primary");
+        if (heroCtaEl) {
+          const svgHtml = heroCtaEl.querySelector("svg") ? heroCtaEl.querySelector("svg").outerHTML : "";
+          swapText(".hero-left .btn-primary", svgHtml + " Discuss a task in Telegram", true);
+        }
+        swapText(".hero-left > div:last-child > div:last-child span", "Resume PDF:");
+        swapText(".hero-left > div:last-child > div:last-child a", ["COO / Operations", "Product / AI", "CMO / Producer"]);
 
         // 4 Bento cards
-        swapText(".bento-badge", ["25M RUB/mo", "NPS 5.7 -> 8.2", "ROMI >500%", "PAYROLL -67% · 24/7"]);
-        swapText(".bento-val", ["2x+ in 1.5 mo", "380 shops / 2 yrs", "+70% in 3 days", "3 -> 1 pilot"]);
-        swapText(".bento-desc", [
+        swapText(".hero-bento .bento-badge", ["25M RUB/mo", "NPS 5.7 -> 8.2", "ROMI >500%", "PAYROLL -67%"]);
+        swapText(".hero-bento .bento-num", ["2x+ in 1.5 mo", "380 shops / 2 yrs", "+70% in 3 days", "3 -> 1 pilot"]);
+        swapText(".hero-bento .bento-desc", [
           "to monthly division profit (from 10-12M to 25M RUB)",
           "rapid expansion from 20 to 300+ partners without losing quality",
           "to revenue after funnel overhaul while holding ROMI",
           "AI handles routine: specialist tunes algorithms & top cases"
         ]);
+        swapText(".hero-bento .bento-kpi:nth-child(4) .bento-tag span:first-child", "AI Systems");
+        document.querySelectorAll(".hero-bento svg text").forEach(t => {
+          if (!RU_ORIGINALS.has("svg::" + t.textContent)) RU_ORIGINALS.set("svg::" + t.textContent, t.textContent);
+          const map = { "флэт 10-12M": "flat 10-12M", "аудит 160": "160-pt audit", "стабильно": "steady" };
+          if (lang === "en") {
+            const orig = t.textContent;
+            if (map[orig]) { t.dataset.ruText = orig; t.textContent = map[orig]; }
+          } else if (t.dataset.ruText) {
+            t.textContent = t.dataset.ruText;
+          }
+        });
 
         // Sections headers & eyebrows
-        swapText("#impact .eyebrow", "01 / Proven Impact in Numbers");
-        swapText("#impact .section-title", "Business Impact Through Numbers");
-        swapText("#impact .section-sub", "Click any case below — charts and before/after metrics update in real time.");
+        swapText("#impact .sec-eyebrow", [
+          "01 / Proven Impact in Numbers",
+          "Launches Under Pressure · Drama, Decisions & Results",
+          "Confirmed Artifacts (CRYPTOR) · click to zoom"
+        ]);
+        swapText("#impact .sec-title", "Business Impact Through Numbers");
+        swapText("#impact .sec-sub", "Click any case below — charts and before/after metrics update in real time.");
 
-        swapText("#impact .case-tab-sub", [
+        swapText("#impact .tab-metric", [
           "Profit 10-12M to 25M RUB",
           "20 to 300+ partners, 380 shops",
           "+70% revenue, ROMI >500%",
@@ -2734,53 +2763,79 @@
         ]);
 
         // Secondary 4 pressure cards
-        swapText("#impact .mini-card-kicker", "Launches Under Pressure · Drama, Decisions & Results");
-        swapText("#impact .mini-card-metric", [
+        swapText("#impact .proof-num", [
           "3 shops in 4 mo",
           "2M RUB / 2 days",
           "12 projects in P&L",
           "0 RUB dev budget"
         ]);
-        swapText("#impact .mini-card-title", [
+        swapText("#impact .proof-company", [
           "Lifehacker Coffee, UAE",
           "Yoga Academy (EdTech)",
           "SMMmedicine & '3rd Place'",
           "(AI) Agents & MCP (2024-2026)"
         ]);
-        swapText("#impact .mini-card-text", [
-          "Challenge: enter Dubai from zero without a local entity under sanctions. Result: 3 coffee shops in 4 months, 25%+ margin from week one.",
-          "Challenge: fast launch of a mass product from scratch. Result: 50 CustDev interviews, 19,900 RUB product — 500K day 1, 1.5M day 2.",
-          "Challenge: fragmented analytics across 12 clinics & a new EdTech partner model. Result: unified P&L contour & first 2 partners.",
-          "Challenge: 10x speed-up without hiring developers. Result: autonomous LLM/MCP pipelines & Telegram AI support bot."
+        swapText("#impact .proof-text", [
+          "<strong>Challenge:</strong> enter Dubai from zero without a local entity under sanctions.<br/><strong>Result:</strong> 3 coffee shops in 4 months, 25%+ margin from week one.",
+          "<strong>Challenge:</strong> fast launch of a mass product from scratch.<br/><strong>Result:</strong> 50 CustDev interviews, 19,900 RUB product — 500K day 1, 1.5M day 2.",
+          "<strong>Challenge:</strong> fragmented analytics across 12 clinics &amp; a new EdTech partner model.<br/><strong>Result:</strong> unified P&amp;L contour &amp; first 2 partners.",
+          "<strong>Challenge:</strong> 10x speed-up without hiring developers.<br/><strong>Result:</strong> autonomous LLM/MCP pipelines &amp; Telegram AI support bot."
+        ], true);
+
+        // Artifacts captions
+        swapText("#impact .artifacts-grid .glass-card > div", [
+          "Before/after: volume +147%, fees +96%",
+          "Bybit Affiliate Cohort Fee Growth",
+          "YouTube: 6.4M views, 151K subs",
+          "CTR up to 21.1% (50M impressions)",
+          "Bybit Premium Product Packaging",
+          "CRYPTOR Club Website (6 screens)"
         ]);
 
         // Track section
-        swapText("#track .eyebrow", "02 / Career Trajectory");
-        swapText("#track .section-title", "25 Years from Sales Floor to (AI) COO");
-        swapText("#track .section-sub", "Click any milestone to inspect scope, decisions, and outcomes.");
+        swapText("#track .sec-eyebrow", "02 / Career Trajectory");
+        swapText("#track .sec-title", "25 Years from Sales Floor to (AI) COO");
+        swapText("#track .sec-sub", "Click any milestone to inspect scope, decisions, and outcomes.");
 
         // System COO section
-        swapText("#system .eyebrow", "03 / Operating System");
-        swapText("#system .section-title", "How I Run Operations as COO");
-        swapText("#system .section-sub", "Three pillars that remove chaos from the founder and turn growth into a predictable process.");
-        swapText("#system .pillar-title", [
-          "1. Rhythm & Management Cadence",
-          "2. Unit Economics & Bottlenecks",
-          "3. AI Leverage Without Payroll Bloat"
+        swapText("#system .sec-eyebrow", "03 / Operating System");
+        swapText("#system .sec-title", "How I Run Operations as COO");
+        swapText("#system .sec-sub", "Not a firefighter and not a theorist — I build a predictable management loop that runs without manual founder control.");
+        swapText("#system .os-step", ["STEP 01", "STEP 02", "STEP 03", "STEP 04"]);
+        swapText("#system .os-title", [
+          "Data-Driven Diagnostics",
+          "Validation Through Revenue",
+          "Management Rhythm",
+          "Team & AI Leverage"
         ]);
-        swapText("#system .pillar-text", [
-          "Weekly leadership syncs by metrics, single owner per agreement, Notion/TickTick transparency, and 90-day onboarding.",
-          "P&L, cash flow, cohorts, and conversion audits. I spot where margin leaks first and fix it in days, not quarters.",
-          "Deploy LLM agents, MCP pipelines, and support bots so key specialists solve high-leverage tasks instead of routine."
+        swapText("#system .os-text", [
+          "Audit P&L, cohorts, and unit economics. Pinpoint the single biggest bottleneck where the business is losing money right now.",
+          "Rapid CustDev, offer or funnel overhaul in days instead of months. I only scale what is proven by cash flow.",
+          "Short standups, Notion, daily KPI & P&L sheet, weekly plan-fact. The founder steps out of daily firefighting.",
+          "Strong core team + contractor bench. Move routine tasks onto AI bots and automations without bloating payroll."
         ]);
 
         // Skills section
-        swapText("#skills .eyebrow", "04 / Capabilities");
-        swapText("#skills .section-title", "Hard Skills & Management Code");
-        swapText("#skills .section-sub", "Broad scope: I run the entire business system, not an isolated silo.");
-        swapText("#skills .radar-title", "COO Competency Radar");
-        swapText("#skills .radar-sub", "Backed by live projects & numbers");
-        swapText("#skills .stack-heading", "Verified Tools & Methodologies:");
+        swapText("#skills .sec-eyebrow", "04 / Capabilities");
+        swapText("#skills .sec-title", "Hard Skills & Management Code");
+        swapText("#skills .sec-sub", "Broad scope: I run the entire business system, not an isolated silo.");
+        swapText("#skills .radar-panel .chart-title", "COO Competency Radar");
+        swapText("#skills .radar-panel .chart-sub", [
+          "Backed by live projects & numbers",
+          "Verified Tools & Methodologies:"
+        ]);
+        swapText("#skills .stack-pill", [
+          "P&L & Unit Economics",
+          "Antigravity · MCP · Skills",
+          "Cursor · Claude Code · Codex",
+          "EdTech & Online Schools (ROI 504-600%)",
+          "Telegram AI Bots (Whisper, Auto-deploy)",
+          "Notion (Operations & HR)",
+          "Google Sheets (Plan-Fact)",
+          "CustDev / JTBD / CJM",
+          "Cohort Analysis",
+          "Franchising & Network Audits"
+        ]);
         swapText("#skills .soft-title", [
           "True Partner to the Founder",
           "Directness & Radical Honesty",
@@ -2795,31 +2850,49 @@
         ]);
 
         // Human section
-        swapText("#human .eyebrow", "05 / Human Behind the Numbers");
-        swapText("#human .section-title", "Why It's Easy & Reliable to Work With Me");
-        swapText("#human .section-sub", "A strong COO is not just P&L spreadsheets — it's stamina, energy, and shared values.");
-        swapText("#human .human-card-title", ["Sports & Endurance", "My Rules of the Game", "Education & Foundation"]);
-        swapText("#human .tri-sub", "Half-Ironman Triathlon Finisher");
-        swapText("#human .tri-desc", "I know how to pace long distances, manage energy, and finish strong when things get tough.");
-        swapText("#human .tri-leg-label", ["Swim", "Bike", "Run"]);
-        swapText("#human .sport-pill", ["Lawn Tennis", "Snowboarding", "Mentoring"]);
-        swapText("#human .rules-heading", ["What I Build On", "What I Reject"]);
-        swapText("#human .rules-text", [
+        swapText("#human .sec-eyebrow", "05 / Human Behind the Numbers");
+        swapText("#human .sec-title", "Why It's Easy & Reliable to Work With Me");
+        swapText("#human .sec-sub", "A strong COO is not just P&L spreadsheets — it's stamina, energy, and shared values.");
+        swapText(".iron-card .bento-tag span:first-child", "Sports & Endurance");
+        swapText(".iron-card > div:first-child > div:nth-child(3)", "Half-Ironman Triathlon Finisher");
+        swapText(".iron-card > div:first-child > div:nth-child(4)", "I know how to pace long distances, manage energy, and finish strong when things get tough.");
+        swapText("#human .tri-val", ["1.93 km", "90 km", "21.1 km"]);
+        swapText("#human .tri-lbl", ["Swim", "Bike", "Run"]);
+        swapText("#human .action-pill", ["Lawn Tennis", "Snowboarding", "Mentoring"]);
+        swapText(".values-card .chart-title", "My Rules of the Game");
+        swapText(".values-card .chart-sub", "Team Cultural Code");
+        swapText("#human .val-head", ["What I Build On", "What I Reject"]);
+        swapText("#human .val-list", [
           "Honesty, mutual support, care for people, teamwork, transparent metrics, and frugal capital allocation.",
           "Lies, double standards, 'seagull management', and toxic office politics instead of solving problems."
         ]);
-        swapText("#human .refs-line", "References on request: CEO of CRYPTOR BLOG (Alexander Korovkin), International Dev Director at Lifehacker (Anton Dunda).");
-        swapText("#human .edu-sub", "Continuous upgrade of management optics");
-        swapText("#human .lang-line", "Languages: Russian (Native), English (B2 - working written).");
+        swapText(".values-card > div:last-child", "References on request: CEO of CRYPTOR BLOG (Alexander Korovkin), International Dev Director at Lifehacker (Anton Dunda).");
+        swapText(".edu-card .chart-title", "Education & Foundation");
+        swapText(".edu-card .chart-sub", "Continuous upgrade of management optics");
+        swapText(".edu-name", [
+          "<strong>Beyond Taylor / VkusVill</strong> - Clientocracy &amp; Management",
+          "<strong>Netology</strong> - Chief Marketing Officer (CMO)",
+          "<strong>Product Manager School</strong> - Moreinis &amp; Chernyak",
+          "<strong>Gorbunov Bureau School</strong> - Projects &amp; Product",
+          "<strong>Moscow Business School</strong> - Commercial Director",
+          "<strong>UdSU</strong> - Higher Ed, Finance &amp; Credit"
+        ], true);
+        swapText(".edu-card > div:last-child", "Languages: Russian (Native), English (B2 - working written).");
 
         // Footer CTA
-        swapText("#contact .eyebrow", "Next Step");
+        swapText("#contact .sec-eyebrow", "Next Step");
         swapText("#contact .cta-title", "Ready to Take Over Operations & Grow Profit");
         swapText("#contact .cta-sub", "Send two lines about your business and main goal for the next 3-6 months — let's have a 20-minute call to see where I can deliver maximum impact.");
-        swapText("#contact .cta-main-btn", "Message in Telegram (@tonyurbn)");
-        swapText("#contact .copy-phone-btn", "Copy phone");
-        swapText("#contact .copy-email-btn", "Copy email");
-        swapText("#contact .footer-meta", "Anton Urbanovich - Izhevsk (UTC+4) - Remote (RU / Global) or Hybrid - Ready for business trips");
+        const footerCtaEl = document.querySelector("#contact .btn-primary");
+        if (footerCtaEl) {
+          const svgHtml = footerCtaEl.querySelector("svg") ? footerCtaEl.querySelector("svg").outerHTML : "";
+          swapText("#contact .btn-primary", svgHtml + " Message in Telegram (@tonyurbn)", true);
+        }
+        swapText("#contact .btn-secondary", ["Copy phone", "Copy email"]);
+        swapText("#contact .cta-meta", "Anton Urbanovich - Izhevsk (UTC+4) - Remote (RU / Global) or Hybrid - Ready for business trips");
+        swapText("#toast", "Copied to clipboard");
+
+        if (typeof window.drawRadar === "function") window.drawRadar(lang);
 
         // Swap JS data objects & re-render interactive widgets
         const srcCases = lang === "en" ? CASES_EN : RU_CASES;
